@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bdwcee4aawr"]
+
+[ext_resource type="Texture2D" uid="uid://uojisnyjmnd7" path="res://Assets/Intro/Frame_BG (1).svg" id="1_a202f"]
+[ext_resource type="Texture2D" uid="uid://cbq204nqxw37b" path="res://Assets/Intro/Frame_Mid.svg" id="2_a0tk4"]
+[ext_resource type="Texture2D" uid="uid://cgstcumvepuip" path="res://Assets/Intro/Gear2.svg" id="2_jka67"]
+[ext_resource type="Texture2D" uid="uid://pejrbruxlgu5" path="res://Assets/Intro/Frame_Front (1).svg" id="3_r3fl7"]
+[ext_resource type="Texture2D" uid="uid://dj5f4p6uavcyd" path="res://Assets/Intro/Gear1 (1).svg" id="4_r3fl7"]
+
+[node name="Node3D" type="Node3D" unique_id=404177947]
+
+[node name="Sprite3D4" type="Sprite3D" parent="." unique_id=1115195987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.09197, -1.3659387, 0.43436527)
+render_priority = 2
+texture = ExtResource("4_r3fl7")
+
+[node name="Sprite3D5" type="Sprite3D" parent="." unique_id=446510637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.582039, 4.7768483, 0.43436527)
+render_priority = 2
+texture = ExtResource("4_r3fl7")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=102139545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63025, 0.1319933, 0.43436527)
+render_priority = 1
+texture = ExtResource("2_jka67")
+
+[node name="BG" type="Sprite3D" parent="." unique_id=364504291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.684, -5.44, 0)
+texture = ExtResource("1_a202f")
+
+[node name="Mid" type="Sprite3D" parent="." unique_id=1276835014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.684, -5.44, 0.10536575)
+render_priority = 10
+texture = ExtResource("2_a0tk4")
+
+[node name="Top" type="Sprite3D" parent="." unique_id=1280714470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7419686, -2.9301276, 0.49196815)
+render_priority = 20
+texture = ExtResource("3_r3fl7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1948825208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7419686, 1.0381098, 8.052263)
+light_energy = 2.901
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1077457515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.0402718)

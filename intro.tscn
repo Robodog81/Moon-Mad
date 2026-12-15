@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://cgvcwwen1agfr"]
+
+[ext_resource type="Script" uid="uid://cbqxmkjho7cu0" path="res://intro.gd" id="1_7ufi4"]
+[ext_resource type="Texture2D" uid="uid://uojisnyjmnd7" path="res://Assets/Intro/Frame_BG (1).svg" id="2_0a7ni"]
+[ext_resource type="Texture2D" uid="uid://cgstcumvepuip" path="res://Assets/Intro/Gear2.svg" id="2_dk2oa"]
+[ext_resource type="AudioStream" uid="uid://dfe8oakhcik8o" path="res://Assets/Sounds/Click.wav" id="2_wby50"]
+[ext_resource type="Texture2D" uid="uid://dj5f4p6uavcyd" path="res://Assets/Intro/Gear1 (1).svg" id="3_7ufi4"]
+[ext_resource type="Texture2D" uid="uid://cbq204nqxw37b" path="res://Assets/Intro/Frame_Mid.svg" id="3_y72e6"]
+[ext_resource type="Texture2D" uid="uid://ciujvnnwewatf" path="res://Assets/Intro/Title_Centred.svg" id="4_h0kys"]
+[ext_resource type="Texture2D" uid="uid://tjfuf16r050k" path="res://Assets/Intro/Laigter/Frame_BG_n.png" id="4_xsd0a"]
+[ext_resource type="Texture2D" uid="uid://bh0bphypd108y" path="res://Assets/Intro/Laigter/Gear2_n.png" id="5_xsd0a"]
+[ext_resource type="Texture2D" uid="uid://cntxk11n53pp7" path="res://Assets/Intro/Gear3.svg" id="6_d0rr7"]
+[ext_resource type="Texture2D" uid="uid://30avh44sik1q" path="res://Assets/Intro/Celestial_BG_Centred.svg" id="6_h0kys"]
+[ext_resource type="Texture2D" uid="uid://bhseih56eb7mr" path="res://Assets/Intro/Laigter/Gear1 (1)_n.png" id="6_wby50"]
+[ext_resource type="Texture2D" uid="uid://6roenqiss0cr" path="res://Assets/Intro/Gear4.svg" id="7_wby50"]
+[ext_resource type="Texture2D" uid="uid://ggu5clp2x6y" path="res://Assets/Intro/Gear5.svg" id="8_xsd0a"]
+[ext_resource type="Texture2D" uid="uid://b86ehjfwyodfy" path="res://Assets/Intro/Laigter/Title_Centred_n.png" id="10_s13lp"]
+[ext_resource type="Texture2D" uid="uid://bcp7kb0ky7mhd" path="res://Assets/Intro/Laigter/Celestial_BG_Centred_n.png" id="12_m4rpt"]
+[ext_resource type="Texture2D" uid="uid://b7wrx04tss0vc" path="res://Assets/Intro/Laigter/Frame_Mid_n.png" id="12_pwhnr"]
+[ext_resource type="Texture2D" uid="uid://b67fj8j2caqnv" path="res://Assets/Intro/Laigter/Gear3_n.png" id="14_0claw"]
+[ext_resource type="Texture2D" uid="uid://bt67wp8r4k5kw" path="res://Assets/Intro/Laigter/Gear4_n.png" id="16_w1kjt"]
+[ext_resource type="Texture2D" uid="uid://c8tiqetrdcsby" path="res://Assets/Intro/Laigter/Gear5_n.png" id="18_s13lp"]
+[ext_resource type="Texture2D" uid="uid://dhhati1r3k28d" path="res://Assets/Intro/Frame_Front (3).png" id="21_s13lp"]
+[ext_resource type="Texture2D" uid="uid://ducllgqbsclot" path="res://Assets/Intro/Laigter/Frame_Front (3)_n.png" id="22_s13lp"]
+
+[sub_resource type="Gradient" id="Gradient_s13lp"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jtc6d"]
+gradient = SubResource("Gradient_s13lp")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_smii7"]
+diffuse_texture = ExtResource("2_0a7ni")
+normal_texture = ExtResource("4_xsd0a")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_wby50"]
+diffuse_texture = ExtResource("2_dk2oa")
+normal_texture = ExtResource("5_xsd0a")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_jtc6d"]
+diffuse_texture = ExtResource("3_7ufi4")
+normal_texture = ExtResource("6_wby50")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_xsd0a"]
+diffuse_texture = ExtResource("3_7ufi4")
+normal_texture = ExtResource("6_wby50")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_s13lp"]
+diffuse_texture = ExtResource("4_h0kys")
+normal_texture = ExtResource("10_s13lp")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_m4rpt"]
+diffuse_texture = ExtResource("6_h0kys")
+normal_texture = ExtResource("12_m4rpt")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_dmx7j"]
+diffuse_texture = ExtResource("3_y72e6")
+normal_texture = ExtResource("12_pwhnr")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_qn042"]
+diffuse_texture = ExtResource("6_d0rr7")
+normal_texture = ExtResource("14_0claw")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_0claw"]
+diffuse_texture = ExtResource("7_wby50")
+normal_texture = ExtResource("16_w1kjt")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_w1kjt"]
+diffuse_texture = ExtResource("8_xsd0a")
+normal_texture = ExtResource("18_s13lp")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_pwhnr"]
+diffuse_texture = ExtResource("21_s13lp")
+normal_texture = ExtResource("22_s13lp")
+
+[node name="Intro" type="Node2D" unique_id=789694944]
+script = ExtResource("1_7ufi4")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=48374973]
+stream = ExtResource("2_wby50")
+max_polyphony = 1000
+
+[node name="StartTimer" type="Timer" parent="." unique_id=131325387]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=306975093]
+visible = false
+offset = Vector2(960, 540)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=918756182]
+rotation = -0.74700093
+color = Color(0.99999946, 0.58423054, 0.5953603, 1)
+energy = 0.65
+blend_mode = 2
+shadow_filter_smooth = 64.0
+
+[node name="PointLight2D4" type="PointLight2D" parent="." unique_id=1879024769]
+position = Vector2(1051, 675)
+scale = Vector2(30.692045, 30.692045)
+texture = SubResource("GradientTexture2D_jtc6d")
+
+[node name="FrameBg" type="Sprite2D" parent="." unique_id=232970021]
+position = Vector2(634, 1089)
+texture = SubResource("CanvasTexture_smii7")
+
+[node name="BackGears" type="Marker2D" parent="." unique_id=659097743]
+
+[node name="BigGear" type="Sprite2D" parent="BackGears" unique_id=301019943]
+modulate = Color(0.74558026, 0.7455802, 0.7455802, 1)
+position = Vector2(873, 518)
+texture = SubResource("CanvasTexture_wby50")
+
+[node name="SmallGearBottom" type="Sprite2D" parent="BackGears" unique_id=1838070939]
+modulate = Color(0.91228896, 0.9122889, 0.91228884, 1)
+position = Vector2(1632, 698)
+texture = SubResource("CanvasTexture_jtc6d")
+
+[node name="SmallGearTop" type="Sprite2D" parent="BackGears" unique_id=1681248972]
+modulate = Color(0.91228896, 0.9122889, 0.91228884, 1)
+position = Vector2(255, 70)
+texture = SubResource("CanvasTexture_xsd0a")
+
+[node name="SpinnyThing" type="Marker2D" parent="." unique_id=190213429]
+
+[node name="TitleCentred" type="Sprite2D" parent="SpinnyThing" unique_id=540631710]
+position = Vector2(634, 1083)
+texture = SubResource("CanvasTexture_s13lp")
+
+[node name="CelestialBgCentred" type="Sprite2D" parent="SpinnyThing" unique_id=653108745]
+position = Vector2(634, 1083)
+texture = SubResource("CanvasTexture_m4rpt")
+
+[node name="FrameMid" type="Sprite2D" parent="." unique_id=1438389381]
+modulate = Color(0.9079417, 0.9079417, 0.90794164, 1)
+position = Vector2(648, 1068)
+texture = SubResource("CanvasTexture_dmx7j")
+
+[node name="FrontGears" type="Marker2D" parent="." unique_id=556501395]
+
+[node name="MiddleGear" type="Sprite2D" parent="FrontGears" unique_id=1588580288]
+position = Vector2(627, 1087)
+texture = SubResource("CanvasTexture_qn042")
+
+[node name="MediumGear" type="Sprite2D" parent="FrontGears" unique_id=642520891]
+position = Vector2(231, 600)
+texture = SubResource("CanvasTexture_0claw")
+
+[node name="SmallGear" type="Sprite2D" parent="FrontGears" unique_id=1931180855]
+position = Vector2(24, 943)
+texture = SubResource("CanvasTexture_w1kjt")
+
+[node name="FrameFront" type="Sprite2D" parent="." unique_id=2123970242]
+position = Vector2(1081, 841)
+texture = SubResource("CanvasTexture_pwhnr")
