@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://nruxre1gtdc0"
+path="res://.godot/imported/alban_gogh-quot-gong-quot-sound-effect-308757 (1).wav-708a69bd60be7c7968186351e4d46874.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/alban_gogh-quot-gong-quot-sound-effect-308757 (1).wav"
+dest_files=["res://.godot/imported/alban_gogh-quot-gong-quot-sound-effect-308757 (1).wav-708a69bd60be7c7968186351e4d46874.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

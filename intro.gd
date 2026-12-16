@@ -15,12 +15,13 @@ func _ready() -> void:
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_EXPO)
 	tween.tween_property($DirectionalLight2D, "energy", 0.75, 4.5)
+	$Music.play()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if direction == 0 && $StartTimer.time_left == 0:
 		if intro_progress < 1:
-			intro_progress += delta / 4
+			intro_progress += delta / 5
 			$SpinnyThing/CelestialBgCentred.rotation = PI - smootherstep(intro_progress) * PI
 		else:
 			$SpinnyThing/CelestialBgCentred.visible = false
@@ -28,21 +29,25 @@ func _process(delta: float) -> void:
 			print("Swap1")
 	elif direction == 1:
 		if intro_progress > 0:
-			intro_progress -= delta / 4
+			intro_progress -= delta / 5
 			$SpinnyThing/TitleCentred.rotation = PI - smootherstep(intro_progress) * PI
 		else:
 			direction = 2
 			print("Swap2")
 	elif direction == 2:
-		intro_progress += delta / 4
-		$SpinnyThing/CelestialBgCentred.rotation = PI - smootherstep(intro_progress) * PI
+		var tween = get_tree().create_tween()
+		tween.set_ease(Tween.EASE_IN)
+		tween.set_trans(Tween.TRANS_CIRC)
+		tween.tween_property($DirectionalLight2D, "energy", 16, 3)
+		direction = 3
+		await tween.finished
 	
 	var speed = abs(last_pos - smootherstep(intro_progress))
 	
 	if !round(smootherstep(intro_progress) * CLICKAMT) == last_click:
 		last_click = round(smootherstep(intro_progress) * CLICKAMT)
-		$AudioStreamPlayer.pitch_scale = 0.6 + speed * 10
-		$AudioStreamPlayer.play()
+		$Click.pitch_scale = 0.6 + speed * 10
+		$Click.play()
 		
 	last_pos = smootherstep(intro_progress)
 	
