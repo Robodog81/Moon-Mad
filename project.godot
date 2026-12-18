@@ -24,7 +24,9 @@ window/stretch/mode="viewport"
 [file_customization]
 
 folder_colors={
-"res://Assets/": "green"
+"res://Assets/": "green",
+"res://Scenes/": "red",
+"res://Scripts/": "orange"
 }
 
 [physics]

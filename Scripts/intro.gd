@@ -41,6 +41,7 @@ func _process(delta: float) -> void:
 		tween.tween_property($DirectionalLight2D, "energy", 16, 3)
 		direction = 3
 		await tween.finished
+		get_tree().change_scene_to_file("res://path/to/scene.tscn")
 	
 	var speed = abs(last_pos - smootherstep(intro_progress))
 	
@@ -60,6 +61,8 @@ func _process(delta: float) -> void:
 	$FrontGears/SmallGear.rotation = PI + smootherstep(intro_progress) * PI * (40.0 / 24.0) * (24.0 / 16.0)
 	
 	$DirectionalLight2D.rotation = PI + smootherstep(intro_progress) * PI
+	
+	
 	
 func smootherstep(input: float) -> float:
 	return(pow(input, 3) * (input * (6 * input - 15) + 10))

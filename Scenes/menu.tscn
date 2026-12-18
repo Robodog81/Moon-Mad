@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://7yjue50j0t2x"]
+
+[node name="Menu" type="Node2D" unique_id=597275048]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=59203620]
+offset_left = -706.0
+offset_top = -493.0
+offset_right = 2627.0
+offset_bottom = 1682.0
+color = Color(0, 0, 0, 1)

@@ -1,28 +1,28 @@
 [gd_scene format=3 uid="uid://cgvcwwen1agfr"]
 
-[ext_resource type="Script" uid="uid://cbqxmkjho7cu0" path="res://intro.gd" id="1_7ufi4"]
-[ext_resource type="Texture2D" uid="uid://uojisnyjmnd7" path="res://Assets/Intro/Frame_BG (1).svg" id="2_0a7ni"]
-[ext_resource type="Texture2D" uid="uid://cgstcumvepuip" path="res://Assets/Intro/Gear2.svg" id="2_dk2oa"]
-[ext_resource type="AudioStream" uid="uid://dltenpsjcqyf2" path="res://Assets/Sounds/dstechnician-clock-tower-114282.mp3" id="2_mfxy6"]
-[ext_resource type="AudioStream" uid="uid://dfe8oakhcik8o" path="res://Assets/Sounds/Click.wav" id="2_wby50"]
-[ext_resource type="Texture2D" uid="uid://dj5f4p6uavcyd" path="res://Assets/Intro/Gear1 (1).svg" id="3_7ufi4"]
-[ext_resource type="Texture2D" uid="uid://cbq204nqxw37b" path="res://Assets/Intro/Frame_Mid.svg" id="3_y72e6"]
-[ext_resource type="Texture2D" uid="uid://ciujvnnwewatf" path="res://Assets/Intro/Title_Centred.svg" id="4_h0kys"]
-[ext_resource type="Texture2D" uid="uid://tjfuf16r050k" path="res://Assets/Intro/Laigter/Frame_BG_n.png" id="4_xsd0a"]
-[ext_resource type="Texture2D" uid="uid://bh0bphypd108y" path="res://Assets/Intro/Laigter/Gear2_n.png" id="5_xsd0a"]
-[ext_resource type="Texture2D" uid="uid://cntxk11n53pp7" path="res://Assets/Intro/Gear3.svg" id="6_d0rr7"]
-[ext_resource type="Texture2D" uid="uid://30avh44sik1q" path="res://Assets/Intro/Celestial_BG_Centred.svg" id="6_h0kys"]
-[ext_resource type="Texture2D" uid="uid://bhseih56eb7mr" path="res://Assets/Intro/Laigter/Gear1 (1)_n.png" id="6_wby50"]
-[ext_resource type="Texture2D" uid="uid://6roenqiss0cr" path="res://Assets/Intro/Gear4.svg" id="7_wby50"]
-[ext_resource type="Texture2D" uid="uid://ggu5clp2x6y" path="res://Assets/Intro/Gear5.svg" id="8_xsd0a"]
-[ext_resource type="Texture2D" uid="uid://b86ehjfwyodfy" path="res://Assets/Intro/Laigter/Title_Centred_n.png" id="10_s13lp"]
-[ext_resource type="Texture2D" uid="uid://bcp7kb0ky7mhd" path="res://Assets/Intro/Laigter/Celestial_BG_Centred_n.png" id="12_m4rpt"]
-[ext_resource type="Texture2D" uid="uid://b7wrx04tss0vc" path="res://Assets/Intro/Laigter/Frame_Mid_n.png" id="12_pwhnr"]
-[ext_resource type="Texture2D" uid="uid://b67fj8j2caqnv" path="res://Assets/Intro/Laigter/Gear3_n.png" id="14_0claw"]
-[ext_resource type="Texture2D" uid="uid://bt67wp8r4k5kw" path="res://Assets/Intro/Laigter/Gear4_n.png" id="16_w1kjt"]
-[ext_resource type="Texture2D" uid="uid://c8tiqetrdcsby" path="res://Assets/Intro/Laigter/Gear5_n.png" id="18_s13lp"]
-[ext_resource type="Texture2D" uid="uid://dhhati1r3k28d" path="res://Assets/Intro/Frame_Front (3).png" id="21_s13lp"]
-[ext_resource type="Texture2D" uid="uid://ducllgqbsclot" path="res://Assets/Intro/Laigter/Frame_Front (3)_n.png" id="22_s13lp"]
+[ext_resource type="Script" uid="uid://cbqxmkjho7cu0" path="res://Scripts/intro.gd" id="1_kddu7"]
+[ext_resource type="AudioStream" uid="uid://dltenpsjcqyf2" path="res://Assets/Sounds/dstechnician-clock-tower-114282.mp3" id="2_2n2py"]
+[ext_resource type="AudioStream" uid="uid://dfe8oakhcik8o" path="res://Assets/Sounds/Click.wav" id="3_uqcso"]
+[ext_resource type="Texture2D" uid="uid://uojisnyjmnd7" path="res://Assets/Intro/Frame_BG (1).svg" id="4_k86p3"]
+[ext_resource type="Texture2D" uid="uid://tjfuf16r050k" path="res://Assets/Intro/Laigter/Frame_BG_n.png" id="5_tiwhh"]
+[ext_resource type="Texture2D" uid="uid://cgstcumvepuip" path="res://Assets/Intro/Gear2.svg" id="6_yl2l6"]
+[ext_resource type="Texture2D" uid="uid://bh0bphypd108y" path="res://Assets/Intro/Laigter/Gear2_n.png" id="7_sb6eq"]
+[ext_resource type="Texture2D" uid="uid://dj5f4p6uavcyd" path="res://Assets/Intro/Gear1 (1).svg" id="8_ff4s0"]
+[ext_resource type="Texture2D" uid="uid://bhseih56eb7mr" path="res://Assets/Intro/Laigter/Gear1 (1)_n.png" id="9_x4krp"]
+[ext_resource type="Texture2D" uid="uid://ciujvnnwewatf" path="res://Assets/Intro/Title_Centred.svg" id="10_h2abu"]
+[ext_resource type="Texture2D" uid="uid://b86ehjfwyodfy" path="res://Assets/Intro/Laigter/Title_Centred_n.png" id="11_pr6kk"]
+[ext_resource type="Texture2D" uid="uid://30avh44sik1q" path="res://Assets/Intro/Celestial_BG_Centred.svg" id="12_fhahs"]
+[ext_resource type="Texture2D" uid="uid://bcp7kb0ky7mhd" path="res://Assets/Intro/Laigter/Celestial_BG_Centred_n.png" id="13_diap3"]
+[ext_resource type="Texture2D" uid="uid://cbq204nqxw37b" path="res://Assets/Intro/Frame_Mid.svg" id="14_xoeko"]
+[ext_resource type="Texture2D" uid="uid://b7wrx04tss0vc" path="res://Assets/Intro/Laigter/Frame_Mid_n.png" id="15_lo8tf"]
+[ext_resource type="Texture2D" uid="uid://cntxk11n53pp7" path="res://Assets/Intro/Gear3.svg" id="16_v5koe"]
+[ext_resource type="Texture2D" uid="uid://b67fj8j2caqnv" path="res://Assets/Intro/Laigter/Gear3_n.png" id="17_woidq"]
+[ext_resource type="Texture2D" uid="uid://6roenqiss0cr" path="res://Assets/Intro/Gear4.svg" id="18_4k4yg"]
+[ext_resource type="Texture2D" uid="uid://bt67wp8r4k5kw" path="res://Assets/Intro/Laigter/Gear4_n.png" id="19_xvlcq"]
+[ext_resource type="Texture2D" uid="uid://ggu5clp2x6y" path="res://Assets/Intro/Gear5.svg" id="20_olvit"]
+[ext_resource type="Texture2D" uid="uid://c8tiqetrdcsby" path="res://Assets/Intro/Laigter/Gear5_n.png" id="21_sbhin"]
+[ext_resource type="Texture2D" uid="uid://dhhati1r3k28d" path="res://Assets/Intro/Frame_Front (3).png" id="22_lmkkq"]
+[ext_resource type="Texture2D" uid="uid://ducllgqbsclot" path="res://Assets/Intro/Laigter/Frame_Front (3)_n.png" id="23_pjaqf"]
 
 [sub_resource type="Gradient" id="Gradient_s13lp"]
 interpolation_mode = 2
@@ -35,57 +35,57 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_smii7"]
-diffuse_texture = ExtResource("2_0a7ni")
-normal_texture = ExtResource("4_xsd0a")
+diffuse_texture = ExtResource("4_k86p3")
+normal_texture = ExtResource("5_tiwhh")
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_wby50"]
-diffuse_texture = ExtResource("2_dk2oa")
-normal_texture = ExtResource("5_xsd0a")
+diffuse_texture = ExtResource("6_yl2l6")
+normal_texture = ExtResource("7_sb6eq")
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_jtc6d"]
-diffuse_texture = ExtResource("3_7ufi4")
-normal_texture = ExtResource("6_wby50")
+diffuse_texture = ExtResource("8_ff4s0")
+normal_texture = ExtResource("9_x4krp")
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_xsd0a"]
-diffuse_texture = ExtResource("3_7ufi4")
-normal_texture = ExtResource("6_wby50")
+diffuse_texture = ExtResource("8_ff4s0")
+normal_texture = ExtResource("9_x4krp")
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_s13lp"]
-diffuse_texture = ExtResource("4_h0kys")
-normal_texture = ExtResource("10_s13lp")
+diffuse_texture = ExtResource("10_h2abu")
+normal_texture = ExtResource("11_pr6kk")
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_m4rpt"]
-diffuse_texture = ExtResource("6_h0kys")
-normal_texture = ExtResource("12_m4rpt")
+diffuse_texture = ExtResource("12_fhahs")
+normal_texture = ExtResource("13_diap3")
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_dmx7j"]
-diffuse_texture = ExtResource("3_y72e6")
-normal_texture = ExtResource("12_pwhnr")
+diffuse_texture = ExtResource("14_xoeko")
+normal_texture = ExtResource("15_lo8tf")
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_qn042"]
-diffuse_texture = ExtResource("6_d0rr7")
-normal_texture = ExtResource("14_0claw")
+diffuse_texture = ExtResource("16_v5koe")
+normal_texture = ExtResource("17_woidq")
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_0claw"]
-diffuse_texture = ExtResource("7_wby50")
-normal_texture = ExtResource("16_w1kjt")
+diffuse_texture = ExtResource("18_4k4yg")
+normal_texture = ExtResource("19_xvlcq")
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_w1kjt"]
-diffuse_texture = ExtResource("8_xsd0a")
-normal_texture = ExtResource("18_s13lp")
+diffuse_texture = ExtResource("20_olvit")
+normal_texture = ExtResource("21_sbhin")
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_pwhnr"]
-diffuse_texture = ExtResource("21_s13lp")
-normal_texture = ExtResource("22_s13lp")
+diffuse_texture = ExtResource("22_lmkkq")
+normal_texture = ExtResource("23_pjaqf")
 
 [node name="Intro" type="Node2D" unique_id=789694944]
-script = ExtResource("1_7ufi4")
+script = ExtResource("1_kddu7")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=224115743]
-stream = ExtResource("2_mfxy6")
+stream = ExtResource("2_2n2py")
 
 [node name="Click" type="AudioStreamPlayer" parent="." unique_id=48374973]
-stream = ExtResource("2_wby50")
+stream = ExtResource("3_uqcso")
 volume_db = -20.0
 max_polyphony = 1000
 
