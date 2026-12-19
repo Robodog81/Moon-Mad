@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bypgeovjf30a7"]
+
+[ext_resource type="PackedScene" uid="uid://ccgfkx3it6uux" path="res://Scenes/player.tscn" id="1_t6g3o"]
+[ext_resource type="Texture2D" uid="uid://dhhati1r3k28d" path="res://Assets/Intro/Frame_Front (3).png" id="2_cf751"]
+
+[node name="Village1" type="Node2D" unique_id=515272526]
+
+[node name="FrameFront(3)" type="Sprite2D" parent="." unique_id=352653886]
+position = Vector2(345, 258)
+texture = ExtResource("2_cf751")
+
+[node name="Player" parent="." unique_id=1606179704 instance=ExtResource("1_t6g3o")]

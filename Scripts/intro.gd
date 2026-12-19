@@ -41,7 +41,8 @@ func _process(delta: float) -> void:
 		tween.tween_property($DirectionalLight2D, "energy", 16, 3)
 		direction = 3
 		await tween.finished
-		get_tree().change_scene_to_file("res://path/to/scene.tscn")
+		print("MENU")
+		get_tree().change_scene_to_file("res://Scenes/menu.tscn")
 	
 	var speed = abs(last_pos - smootherstep(intro_progress))
 	

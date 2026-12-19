@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://7yjue50j0t2x"]
 
+[ext_resource type="Texture2D" uid="uid://cgstcumvepuip" path="res://Assets/Intro/Gear2.svg" id="1_1rerr"]
+
 [node name="Menu" type="Node2D" unique_id=597275048]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=59203620]
@@ -8,3 +10,7 @@ offset_top = -493.0
 offset_right = 2627.0
 offset_bottom = 1682.0
 color = Color(0, 0, 0, 1)
+
+[node name="Gear2" type="Sprite2D" parent="." unique_id=1688613648]
+position = Vector2(959, 805)
+texture = ExtResource("1_1rerr")
