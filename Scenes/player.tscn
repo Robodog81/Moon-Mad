@@ -111,15 +111,15 @@ height = 40.0
 
 [node name="Player" type="Node2D" unique_id=1606179704]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=616910336]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=616910336 groups=["player"]]
 position = Vector2(-3, 21)
 script = ExtResource("1_olqyp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1192669494]
 position = Vector2(3, -21)
 sprite_frames = SubResource("SpriteFrames_jtc6d")
-animation = &"Right"
-frame_progress = 0.57414514
+animation = &"Forward"
+frame_progress = 0.62396896
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=445465989]
 shape = SubResource("CapsuleShape2D_jtc6d")

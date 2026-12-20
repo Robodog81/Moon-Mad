@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bmogi84m203uo"]
+
+[ext_resource type="Script" uid="uid://deks1ve3nbqwi" path="res://Scenes/enemy_1.gd" id="1_0a874"]
+[ext_resource type="Texture2D" uid="uid://4vvg6fpahbpe" path="res://Assets/icon.svg" id="2_663o1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ovk8a"]
+radius = 25.0
+height = 58.0
+
+[node name="Enemy 1" type="Node2D" unique_id=990412800]
+
+[node name="Enemy1" type="CharacterBody2D" parent="." unique_id=1828802205]
+position = Vector2(-3, 21)
+script = ExtResource("1_0a874")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy1" unique_id=1061771233]
+position = Vector2(3, -21)
+scale = Vector2(0.390625, 0.390625)
+texture = ExtResource("2_663o1")
+
+[node name="Camera2D" type="Camera2D" parent="Enemy1" unique_id=199960909]
+position_smoothing_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy1" unique_id=1484079345]
+position = Vector2(3, -21)
+shape = SubResource("CapsuleShape2D_ovk8a")
