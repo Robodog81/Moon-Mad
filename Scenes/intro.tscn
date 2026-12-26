@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cgvcwwen1agfr"]
 
 [ext_resource type="Script" uid="uid://cbqxmkjho7cu0" path="res://Scripts/intro.gd" id="1_kddu7"]
-[ext_resource type="AudioStream" uid="uid://dltenpsjcqyf2" path="res://Assets/Sounds/dstechnician-clock-tower-114282.mp3" id="2_2n2py"]
 [ext_resource type="AudioStream" uid="uid://dfe8oakhcik8o" path="res://Assets/Sounds/Click.wav" id="3_uqcso"]
 [ext_resource type="Texture2D" uid="uid://uojisnyjmnd7" path="res://Assets/Intro/Frame_BG (1).svg" id="4_k86p3"]
 [ext_resource type="Texture2D" uid="uid://tjfuf16r050k" path="res://Assets/Intro/Laigter/Frame_BG_n.png" id="5_tiwhh"]
@@ -80,9 +79,6 @@ normal_texture = ExtResource("23_pjaqf")
 
 [node name="Intro" type="Node2D" unique_id=789694944]
 script = ExtResource("1_kddu7")
-
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=224115743]
-stream = ExtResource("2_2n2py")
 
 [node name="Click" type="AudioStreamPlayer" parent="." unique_id=48374973]
 stream = ExtResource("3_uqcso")

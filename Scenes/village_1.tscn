@@ -1,17 +1,22 @@
 [gd_scene format=3 uid="uid://bypgeovjf30a7"]
 
 [ext_resource type="PackedScene" uid="uid://ccgfkx3it6uux" path="res://Scenes/player.tscn" id="1_t6g3o"]
-[ext_resource type="Texture2D" uid="uid://dhhati1r3k28d" path="res://Assets/Intro/Frame_Front (3).png" id="2_cf751"]
 [ext_resource type="PackedScene" uid="uid://bmogi84m203uo" path="res://Scenes/enemy_1.tscn" id="3_o7a2x"]
+[ext_resource type="PackedScene" uid="uid://dqshu6pc86jyb" path="res://Scenes/village_cheif.tscn" id="4_jfbvk"]
+[ext_resource type="PackedScene" uid="uid://dhvpb73irruy6" path="res://Scenes/dialog.tscn" id="5_26m6e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtc6d"]
 size = Vector2(248, 150)
 
 [node name="Village1" type="Node2D" unique_id=515272526]
 
-[node name="FrameFront(3)" type="Sprite2D" parent="." unique_id=352653886]
-position = Vector2(345, 258)
-texture = ExtResource("2_cf751")
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1921259424]
+offset_left = -1021.00024
+offset_top = -625.0
+offset_right = -981.00024
+offset_bottom = -585.0
+scale = Vector2(93.72963, 53.971172)
+color = Color(0.064959995, 0.16, 0.030399999, 1)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=933838250]
 position = Vector2(345, 258)
@@ -30,3 +35,10 @@ offset_bottom = 139.0
 
 [node name="Enemy 1" parent="." unique_id=990412800 instance=ExtResource("3_o7a2x")]
 position = Vector2(455, -45)
+
+[node name="VillageCheif" parent="." unique_id=618261834 instance=ExtResource("4_jfbvk")]
+position = Vector2(281, 319)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1726668581]
+
+[node name="Dialog" parent="CanvasLayer" unique_id=854685645 instance=ExtResource("5_26m6e")]

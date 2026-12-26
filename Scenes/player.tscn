@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://b4wnf0vphhe33" path="res://Assets/Player/right 3.svg" id="19_sbwqj"]
 [ext_resource type="Texture2D" uid="uid://rwc85e88wfsk" path="res://Assets/Player/right 4.svg" id="20_xwi16"]
 [ext_resource type="Texture2D" uid="uid://bar78vi3gp6dc" path="res://Assets/Player/right 5.svg" id="21_sweqm"]
+[ext_resource type="Texture2D" uid="uid://4vvg6fpahbpe" path="res://Assets/icon.svg" id="22_wpjfl"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jtc6d"]
 animations = [{
@@ -119,10 +120,40 @@ script = ExtResource("1_olqyp")
 position = Vector2(3, -21)
 sprite_frames = SubResource("SpriteFrames_jtc6d")
 animation = &"Forward"
-frame_progress = 0.62396896
+frame_progress = 0.36846125
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=445465989]
 shape = SubResource("CapsuleShape2D_jtc6d")
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1160262167]
 position_smoothing_enabled = true
+
+[node name="Attack" type="Area2D" parent="CharacterBody2D" unique_id=390716414]
+position = Vector2(3, -21)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CharacterBody2D/Attack" unique_id=803239066]
+position = Vector2(3, 11)
+polygon = PackedVector2Array(16, -28, 82, -71, 101, -11, 81, 48, 16, 5)
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D/Attack" unique_id=1913476858]
+
+[node name="Icon" type="Sprite2D" parent="CharacterBody2D/Attack" unique_id=1531693216]
+position = Vector2(61.000004, 1)
+scale = Vector2(0.6484375, 0.171875)
+texture = ExtResource("22_wpjfl")
+
+[node name="Icon2" type="Sprite2D" parent="CharacterBody2D/Attack" unique_id=2060092894]
+position = Vector2(54.000004, 25)
+rotation = 0.5235988
+scale = Vector2(0.6484375, 0.171875)
+texture = ExtResource("22_wpjfl")
+
+[node name="Icon3" type="Sprite2D" parent="CharacterBody2D/Attack" unique_id=1276000866]
+position = Vector2(53.000004, -25.999998)
+rotation = -0.5235988
+scale = Vector2(0.6484375, 0.171875)
+texture = ExtResource("22_wpjfl")
+
+[node name="Timer" type="Timer" parent="CharacterBody2D/Attack" unique_id=677804949]
+wait_time = 0.3
+one_shot = true

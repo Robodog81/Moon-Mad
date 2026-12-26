@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d34pdimb54j0g"
-path="res://.godot/imported/Gear1_normal.png-dcdfbf7dfe8f6132d9f72d028a1616d2.ctex"
+uid="uid://du4ntvju53gtb"
+path="res://.godot/imported/LatchR_n.png-7febbab214889ef19d2b3ab0ff8fbc53.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Intro/Gear1_normal.png"
-dest_files=["res://.godot/imported/Gear1_normal.png-dcdfbf7dfe8f6132d9f72d028a1616d2.ctex"]
+source_file="res://Assets/Dialog/Normal Maps/LatchR_n.png"
+dest_files=["res://.godot/imported/LatchR_n.png-7febbab214889ef19d2b3ab0ff8fbc53.ctex"]
 
 [params]
 

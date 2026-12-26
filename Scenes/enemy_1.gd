@@ -10,6 +10,6 @@ func _physics_process(delta: float) -> void:
 	if player:
 		# if the player is found
 		player_pos = player.global_position
-		velocity += (player_pos - global_position) / 5
+		velocity = (player_pos - global_position).normalized() * 180
 
 	move_and_slide()

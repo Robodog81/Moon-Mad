@@ -1,9 +1,33 @@
 extends CharacterBody2D
 
-
 const SPEED = 300.0
 
+@onready var attack_timer = $Attack/Timer
+@onready var attack_sprite = $Attack
+
 func _physics_process(delta: float) -> void:
+	# main loop 
+	move_and_animate()
+	attacks()
+
+	move_and_slide()
+	
+	
+func attacks() -> void:
+	if Input.is_action_just_pressed("Attack"):
+		$Attack.look_at(get_global_mouse_position())
+		attack_timer.start()
+	
+	if attack_timer.time_left > 0 :
+		attack_sprite.visible = true
+	else :
+		attack_sprite.visible = false
+		
+
+func move_and_animate() -> void:
+	# combined player movement and animation
+	
+	# horiontal
 	var direction_horizontal := Input.get_axis("Left", "Right")
 	if direction_horizontal:
 		velocity.x = direction_horizontal * SPEED
@@ -14,6 +38,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
+	# vertical
 	var direction_vertical := Input.get_axis("Up", "Down")
 	if direction_vertical:
 		velocity.y = direction_vertical * SPEED
@@ -23,5 +48,4 @@ func _physics_process(delta: float) -> void:
 			$AnimatedSprite2D.play("Forward")
 	else:
 		velocity.y = move_toward(velocity.y, 0, SPEED)
-		
-	move_and_slide()
+	

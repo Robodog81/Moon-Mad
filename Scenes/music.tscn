@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://brepd7po663ls"]
+
+[ext_resource type="AudioStream" uid="uid://dltenpsjcqyf2" path="res://Assets/Sounds/dstechnician-clock-tower-114282.mp3" id="1_fbmny"]
+
+[node name="Music" type="Node2D" unique_id=75757240]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1574091726]
+stream = ExtResource("1_fbmny")
+autoplay = true

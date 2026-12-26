@@ -15,7 +15,7 @@ func _ready() -> void:
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_EXPO)
 	tween.tween_property($DirectionalLight2D, "energy", 0.75, 4.5)
-	$Music.play()
+	#$Music.play()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://dhvpb73irruy6"]
+
+[ext_resource type="Script" uid="uid://bwirv7nsvekwq" path="res://Scripts/dialog.gd" id="1_rxi5t"]
+[ext_resource type="Texture2D" uid="uid://drnwcwdyi1aon" path="res://Assets/Dialog/Centre.svg" id="1_w7j6r"]
+[ext_resource type="Texture2D" uid="uid://ggu5clp2x6y" path="res://Assets/Intro/Gear5.svg" id="2_37fld"]
+[ext_resource type="Texture2D" uid="uid://ec3h2qvjoo06" path="res://Assets/Dialog/Gear L (2).svg" id="3_3kgf7"]
+[ext_resource type="Texture2D" uid="uid://bx1c46jpqokh7" path="res://Assets/Dialog/Gear R (1).svg" id="3_4uc3s"]
+[ext_resource type="Texture2D" uid="uid://c8tiqetrdcsby" path="res://Assets/Intro/Laigter/Gear5_n.png" id="3_gl4vm"]
+[ext_resource type="Texture2D" uid="uid://cruap78u56k6g" path="res://Assets/Dialog/Normal Maps/Gear L (2)_n.png" id="5_2bvuo"]
+[ext_resource type="Texture2D" uid="uid://cdsh5ofdwxjxx" path="res://Assets/Dialog/LatchR.svg" id="6_3kgf7"]
+[ext_resource type="Texture2D" uid="uid://bkmmsu1cy2g41" path="res://Assets/Dialog/Normal Maps/LatchL_n.png" id="7_lclun"]
+[ext_resource type="Texture2D" uid="uid://diokeyax34h2" path="res://Assets/Dialog/LatchL.svg" id="7_utfmx"]
+[ext_resource type="Texture2D" uid="uid://b0lxy51p5alle" path="res://Assets/Dialog/Normal Maps/Gear R (1)_n.png" id="9_vh8rv"]
+[ext_resource type="Texture2D" uid="uid://du4ntvju53gtb" path="res://Assets/Dialog/Normal Maps/LatchR_n.png" id="11_gkwrw"]
+[ext_resource type="Texture2D" uid="uid://b1dp5c72urheb" path="res://Assets/Dialog/Normal Maps/Centre_n.png" id="13_e7lv4"]
+[ext_resource type="FontFile" uid="uid://bwqbexxgtj3sd" path="res://Assets/scratchy-scribbles.ttf" id="14_lclun"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_26m6e"]
+diffuse_texture = ExtResource("2_37fld")
+normal_texture = ExtResource("3_gl4vm")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_t5iom"]
+diffuse_texture = ExtResource("2_37fld")
+normal_texture = ExtResource("3_gl4vm")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_3dls6"]
+diffuse_texture = ExtResource("3_3kgf7")
+normal_texture = ExtResource("5_2bvuo")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_y6rcn"]
+diffuse_texture = ExtResource("7_utfmx")
+normal_texture = ExtResource("7_lclun")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_dh4fr"]
+diffuse_texture = ExtResource("2_37fld")
+normal_texture = ExtResource("3_gl4vm")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_22hlg"]
+diffuse_texture = ExtResource("2_37fld")
+normal_texture = ExtResource("3_gl4vm")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_w8h0v"]
+diffuse_texture = ExtResource("3_4uc3s")
+normal_texture = ExtResource("9_vh8rv")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2bvuo"]
+diffuse_texture = ExtResource("6_3kgf7")
+normal_texture = ExtResource("11_gkwrw")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ofp2y"]
+diffuse_texture = ExtResource("1_w7j6r")
+normal_texture = ExtResource("13_e7lv4")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lclun"]
+light_mode = 1
+
+[node name="Dialog" type="Node2D" unique_id=854685645]
+script = ExtResource("1_rxi5t")
+
+[node name="Layer" type="CanvasLayer" parent="." unique_id=25495124]
+
+[node name="MixLight" type="DirectionalLight2D" parent="Layer" unique_id=332780231]
+position = Vector2(1959, 1112)
+color = Color(1, 0.65, 0.65, 1)
+energy = 0.5
+blend_mode = 2
+range_layer_min = 1
+range_layer_max = 1
+
+[node name="AddLight" type="DirectionalLight2D" parent="Layer" unique_id=192368173]
+position = Vector2(1959, 1112)
+color = Color(1, 0.65, 0.65, 1)
+energy = 1.03
+range_layer_min = 1
+range_layer_max = 1
+
+[node name="GearsL" type="Marker2D" parent="Layer" unique_id=2042809317]
+
+[node name="Gear1" type="Sprite2D" parent="Layer/GearsL" unique_id=1051003789]
+position = Vector2(167, 875)
+texture = SubResource("CanvasTexture_26m6e")
+
+[node name="Gear2" type="Sprite2D" parent="Layer/GearsL" unique_id=261380259]
+position = Vector2(-26, 1133)
+texture = SubResource("CanvasTexture_t5iom")
+
+[node name="GearCoverL" type="Sprite2D" parent="Layer/GearsL" unique_id=323916241]
+position = Vector2(157, 861)
+texture = SubResource("CanvasTexture_3dls6")
+
+[node name="LatchL" type="Sprite2D" parent="Layer/GearsL" unique_id=1092930764]
+position = Vector2(163, 877)
+rotation = -2.3631759
+texture = SubResource("CanvasTexture_y6rcn")
+offset = Vector2(51, 0)
+
+[node name="GearsR" type="Marker2D" parent="Layer" unique_id=1922947797]
+
+[node name="Gear3" type="Sprite2D" parent="Layer/GearsR" unique_id=826244167]
+position = Vector2(1743, 875)
+texture = SubResource("CanvasTexture_dh4fr")
+
+[node name="Gear4" type="Sprite2D" parent="Layer/GearsR" unique_id=487604652]
+position = Vector2(1959, 1112)
+texture = SubResource("CanvasTexture_22hlg")
+
+[node name="GearCoverR" type="Sprite2D" parent="Layer/GearsR" unique_id=80702264]
+position = Vector2(1754, 860)
+texture = SubResource("CanvasTexture_w8h0v")
+
+[node name="LatchR" type="Sprite2D" parent="Layer/GearsR" unique_id=1566820019]
+position = Vector2(1744, 877)
+rotation = -3.8397243
+texture = SubResource("CanvasTexture_2bvuo")
+offset = Vector2(-51, 1)
+
+[node name="Centre" type="Sprite2D" parent="Layer" unique_id=1127816725]
+position = Vector2(960, 864)
+texture = SubResource("CanvasTexture_ofp2y")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Layer/Centre" unique_id=721093494]
+material = SubResource("CanvasItemMaterial_lclun")
+anchors_preset = -1
+anchor_left = 0.12708181
+anchor_top = 0.18101051
+anchor_right = 0.8689182
+anchor_bottom = 0.7984797
+offset_left = -635.648
+offset_top = -333.734
+offset_right = -636.264
+offset_bottom = -333.58594
+theme_override_colors/default_color = Color(0.20575106, 0.1609919, 0.10126489, 1)
+theme_override_colors/font_shadow_color = Color(0.49772036, 0.40159804, 0.28058574, 1)
+theme_override_fonts/normal_font = ExtResource("14_lclun")
+theme_override_font_sizes/normal_font_size = 50
+text = "Traveler, please help us.
+
+Our village is in danger"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
