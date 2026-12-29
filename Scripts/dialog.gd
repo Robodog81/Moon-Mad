@@ -16,7 +16,7 @@ func _process(delta: float) -> void:
 	time += 1
 	#transition_progress = (sin(time / 70) + 1) / 2.0
 	if pan_dir == 1:
-		transition_progress += 0.005
+		#transition_progress += 0.005
 		if transition_progress > 1.3:
 			pan_dir = 0
 	else:

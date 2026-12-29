@@ -20,8 +20,10 @@ func attacks() -> void:
 	
 	if attack_timer.time_left > 0 :
 		attack_sprite.visible = true
+		$Attack/CollisionPolygon2D.disabled = false
 	else :
 		attack_sprite.visible = false
+		$Attack/CollisionPolygon2D.disabled = true
 		
 
 func move_and_animate() -> void:
@@ -48,4 +50,8 @@ func move_and_animate() -> void:
 			$AnimatedSprite2D.play("Forward")
 	else:
 		velocity.y = move_toward(velocity.y, 0, SPEED)
-	
+		
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemies"):
+		body.just_hit = true

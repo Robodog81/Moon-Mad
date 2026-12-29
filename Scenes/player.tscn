@@ -110,6 +110,15 @@ animations = [{
 radius = 17.0
 height = 40.0
 
+[sub_resource type="GDScript" id="GDScript_wpjfl"]
+script/source = "extends Area2D
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"enemies\"):
+		print(\"HIT\", randf())
+"
+
 [node name="Player" type="Node2D" unique_id=1606179704]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=616910336 groups=["player"]]
@@ -130,6 +139,7 @@ position_smoothing_enabled = true
 
 [node name="Attack" type="Area2D" parent="CharacterBody2D" unique_id=390716414]
 position = Vector2(3, -21)
+script = SubResource("GDScript_wpjfl")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CharacterBody2D/Attack" unique_id=803239066]
 position = Vector2(3, 11)
@@ -157,3 +167,5 @@ texture = ExtResource("22_wpjfl")
 [node name="Timer" type="Timer" parent="CharacterBody2D/Attack" unique_id=677804949]
 wait_time = 0.3
 one_shot = true
+
+[connection signal="body_entered" from="CharacterBody2D/Attack" to="CharacterBody2D" method="_on_body_entered"]
