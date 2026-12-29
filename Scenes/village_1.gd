@@ -1,11 +1,17 @@
 extends Node2D
 
+@export var enemy_1_scene: PackedScene = preload("res://Scenes/enemy_1.tscn")
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func spawn_enemy(position: Vector2, type: int) -> void:
+	var new_enemy = enemy_1_scene.instantiate()
+	new_enemy.global_position = position
+	add_child(new_enemy)
+	
+func _on_timer_timeout() -> void:
+	spawn_enemy(Vector2(0, 0), 1)

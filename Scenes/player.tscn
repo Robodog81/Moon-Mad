@@ -164,8 +164,12 @@ rotation = -0.5235988
 scale = Vector2(0.6484375, 0.171875)
 texture = ExtResource("22_wpjfl")
 
-[node name="Timer" type="Timer" parent="CharacterBody2D/Attack" unique_id=677804949]
+[node name="AttackTimer" type="Timer" parent="CharacterBody2D/Attack" unique_id=677804949]
 wait_time = 0.3
+one_shot = true
+
+[node name="AttackCooldown" type="Timer" parent="CharacterBody2D/Attack" unique_id=941043266]
+wait_time = 0.5
 one_shot = true
 
 [connection signal="body_entered" from="CharacterBody2D/Attack" to="CharacterBody2D" method="_on_body_entered"]

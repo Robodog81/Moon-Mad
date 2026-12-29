@@ -2,7 +2,8 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 
-@onready var attack_timer = $Attack/Timer
+@onready var attack_timer = $Attack/AttackTimer
+@onready var attack_cooldown = $Attack/AttackCooldown
 @onready var attack_sprite = $Attack
 
 func _physics_process(delta: float) -> void:
@@ -14,9 +15,10 @@ func _physics_process(delta: float) -> void:
 	
 	
 func attacks() -> void:
-	if Input.is_action_just_pressed("Attack"):
+	if Input.is_action_just_pressed("Attack") && attack_cooldown.time_left == 0.0:
 		$Attack.look_at(get_global_mouse_position())
 		attack_timer.start()
+		attack_cooldown.start()
 	
 	if attack_timer.time_left > 0 :
 		attack_sprite.visible = true
