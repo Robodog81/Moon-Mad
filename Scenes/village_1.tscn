@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bypgeovjf30a7"]
 
-[ext_resource type="Script" uid="uid://bvdkk5ya74fhl" path="res://Scenes/village_1.gd" id="1_26m6e"]
+[ext_resource type="Script" uid="uid://bvdkk5ya74fhl" path="res://Scripts/village_1.gd" id="1_26m6e"]
 [ext_resource type="PackedScene" uid="uid://ccgfkx3it6uux" path="res://Scenes/player.tscn" id="1_t6g3o"]
 [ext_resource type="PackedScene" uid="uid://bmogi84m203uo" path="res://Scenes/enemy_1.tscn" id="3_o7a2x"]
 [ext_resource type="PackedScene" uid="uid://dqshu6pc86jyb" path="res://Scenes/village_cheif.tscn" id="4_jfbvk"]
 [ext_resource type="PackedScene" uid="uid://dhvpb73irruy6" path="res://Scenes/dialog.tscn" id="5_26m6e"]
+[ext_resource type="PackedScene" uid="uid://dqfv77i0ki16p" path="res://Scenes/ui.tscn" id="5_dh4fr"]
 [ext_resource type="PackedScene" uid="uid://r2eaybtfjwvc" path="res://Scenes/house.tscn" id="6_t5iom"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtc6d"]
@@ -46,6 +47,8 @@ position = Vector2(-60, 147)
 position = Vector2(281, 319)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1726668581]
+
+[node name="UI" parent="CanvasLayer" unique_id=1630664182 instance=ExtResource("5_dh4fr")]
 
 [node name="Dialog" parent="CanvasLayer" unique_id=854685645 instance=ExtResource("5_26m6e")]
 

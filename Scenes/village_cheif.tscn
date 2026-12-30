@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dqshu6pc86jyb"]
 
 [ext_resource type="Texture2D" uid="uid://4vvg6fpahbpe" path="res://Assets/icon.svg" id="1_uw7cq"]
-[ext_resource type="Script" uid="uid://c682y4j0a1c1l" path="res://Scenes/village_cheif.gd" id="1_xngyo"]
+[ext_resource type="Script" uid="uid://c682y4j0a1c1l" path="res://Scripts/village_cheif.gd" id="1_xngyo"]
 [ext_resource type="FontFile" uid="uid://bwqbexxgtj3sd" path="res://Assets/scratchy-scribbles.ttf" id="3_lyu6r"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gwyot"]

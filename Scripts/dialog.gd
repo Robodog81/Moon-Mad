@@ -5,6 +5,7 @@ var time = 0.0
 var pan_dir = 1
 var last_click = 0
 var last_pos = 0
+var finish = false
 
 var active_running = false
 
@@ -21,21 +22,37 @@ func _process(delta: float) -> void:
 	if Global.dialog_active:
 		active_running = true
 		Global.dialog_active = false
+		finish = false
 		if pan_dir == 1:
 			$Layer/Centre/RichTextLabel.text = Global.dialog_contents
+	
+	if Global.dialog_close:
+		active_running = true
+		Global.dialog_close = false
+		finish = true
 	
 	#transition_progress = (sin(time / 70) + 1) / 2.0
 	if active_running:
 		if pan_dir == 1:
+			Global.dailog_animation_active = true
 			transition_progress += 0.006
 			if transition_progress > 1:
+				Global.dailog_animation_active = false
 				pan_dir = 0
 				active_running = false
 		else:
+			Global.dailog_animation_active = true
 			transition_progress -= 0.006
-			if transition_progress < 0.33:
-				pan_dir = 1
-				$Layer/Centre/RichTextLabel.text = Global.dialog_contents
+			if finish:
+				if transition_progress < 0:
+					Global.dailog_animation_active = false
+					pan_dir = 1
+					$Layer/Centre/RichTextLabel.text = Global.dialog_contents
+					active_running = false
+			else:
+				if transition_progress < 0.33:
+					pan_dir = 1
+					$Layer/Centre/RichTextLabel.text = Global.dialog_contents
 				
 	
 	var transition_val = clamp(transition_progress, 0, 1)

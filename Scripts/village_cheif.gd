@@ -17,12 +17,17 @@ func _physics_process(delta: float) -> void:
 		# if the player is found
 		player_pos = player.global_position
 		
-		if player_pos.distance_to(global_position) < 200:
+		if player_pos.distance_to(global_position) < 200 && dialog_index <= dialog.size():
 			$Enemy1/RichTextLabel.visible = true
-			if Input.is_action_just_pressed("Interact"):
+			if Input.is_action_just_pressed("Interact") && !Global.dailog_animation_active:
 				print("Talking to the old guy")
-				Global.dialog_active = true
-				Global.dialog_contents = dialog[dialog_index]
-				dialog_index += 1
+				if dialog_index < dialog.size():
+					Global.dialog_active = true
+					Global.dialog_contents = dialog[dialog_index]
+					dialog_index += 1
+				else:
+					Global.dialog_close = true
+					Global.dialog_contents = ""
+					Global.advance_time = true
 		else:
 			$Enemy1/RichTextLabel.visible = false
