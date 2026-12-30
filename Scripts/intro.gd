@@ -42,7 +42,7 @@ func _process(delta: float) -> void:
 		direction = 3
 		await tween.finished
 		print("MENU")
-		get_tree().change_scene_to_file("res://Scenes/menu.tscn")
+		get_tree().change_scene_to_file("res://Scenes/village_1.tscn")
 	
 	var speed = abs(last_pos - smootherstep(intro_progress))
 	
