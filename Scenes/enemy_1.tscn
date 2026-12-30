@@ -10,7 +10,7 @@ height = 58.0
 [node name="Enemy 1" type="Node2D" unique_id=990412800]
 
 [node name="Enemy1" type="CharacterBody2D" parent="." unique_id=1828802205 groups=["enemies"]]
-position = Vector2(-3, 21)
+position = Vector2(-3, -3)
 motion_mode = 1
 script = ExtResource("1_0a874")
 

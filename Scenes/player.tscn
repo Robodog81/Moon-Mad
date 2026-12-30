@@ -122,7 +122,7 @@ func _on_body_entered(body: Node2D) -> void:
 [node name="Player" type="Node2D" unique_id=1606179704]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=616910336 groups=["player"]]
-position = Vector2(-3, 21)
+position = Vector2(-3, -15)
 script = ExtResource("1_olqyp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1192669494]

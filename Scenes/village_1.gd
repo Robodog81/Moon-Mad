@@ -14,4 +14,5 @@ func spawn_enemy(position: Vector2, type: int) -> void:
 	add_child(new_enemy)
 	
 func _on_timer_timeout() -> void:
-	spawn_enemy(Vector2(0, 0), 1)
+	#spawn_enemy(Vector2(0, 0), 1)
+	pass

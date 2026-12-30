@@ -1,68 +1,71 @@
 [gd_scene format=3 uid="uid://r2eaybtfjwvc"]
 
-[ext_resource type="Texture2D" uid="uid://4vvg6fpahbpe" path="res://Assets/icon.svg" id="1_hfkix"]
+[ext_resource type="Script" uid="uid://bhv256h0jrh26" path="res://Scenes/house.gd" id="1_n87ef"]
+[ext_resource type="Texture2D" uid="uid://4vvg6fpahbpe" path="res://Assets/icon.svg" id="2_3jr7h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtc6d"]
 size = Vector2(306, 232)
 
 [node name="House" type="Node2D" unique_id=33936303]
+script = ExtResource("1_n87ef")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1029943782]
+position = Vector2(2.2586975, -120.73662)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=983110946]
 shape = SubResource("RectangleShape2D_jtc6d")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1136980809]
-position = Vector2(0.5000076, 42.500004)
+position = Vector2(2.7587051, -78.2366)
 scale = Vector2(2.4296875, 1.1796875)
-texture = ExtResource("1_hfkix")
+texture = ExtResource("2_3jr7h")
 
 [node name="Icon7" type="Sprite2D" parent="." unique_id=2099960705]
-position = Vector2(-74.5, -102)
+position = Vector2(-72.2413, -222.73662)
 scale = Vector2(1.2734375, 1)
-texture = ExtResource("1_hfkix")
+texture = ExtResource("2_3jr7h")
 
 [node name="Icon8" type="Sprite2D" parent="." unique_id=1366231912]
-position = Vector2(75, -98)
+position = Vector2(77.2587, -218.73662)
 scale = Vector2(1.25, 1)
-texture = ExtResource("1_hfkix")
+texture = ExtResource("2_3jr7h")
 
 [node name="Icon2" type="Sprite2D" parent="." unique_id=722882006]
-position = Vector2(-3.0000038, -168)
+position = Vector2(-0.7413063, -288.73663)
 scale = Vector2(2.421875, 0.203125)
-texture = ExtResource("1_hfkix")
+texture = ExtResource("2_3jr7h")
 
 [node name="Icon3" type="Sprite2D" parent="." unique_id=1084728134]
-position = Vector2(-75.91426, -70.6572)
+position = Vector2(-73.65557, -191.39381)
 rotation = -0.5235988
 scale = Vector2(1.3864423, 0.203125)
-texture = ExtResource("1_hfkix")
+texture = ExtResource("2_3jr7h")
 
 [node name="Icon4" type="Sprite2D" parent="." unique_id=797010357]
-position = Vector2(76.26068, -68.18924)
+position = Vector2(78.51939, -188.92583)
 rotation = -2.6179938
 scale = Vector2(1.4343185, 0.203125)
-texture = ExtResource("1_hfkix")
+texture = ExtResource("2_3jr7h")
 
 [node name="Icon10" type="Sprite2D" parent="." unique_id=710469169]
-position = Vector2(2.9999924, -30.000008)
+position = Vector2(5.2586904, -150.73659)
 rotation = -3.1415927
 scale = Vector2(2.356399, 0.203125)
-texture = ExtResource("1_hfkix")
+texture = ExtResource("2_3jr7h")
 
 [node name="Icon5" type="Sprite2D" parent="." unique_id=72019393]
-position = Vector2(68, -141)
+position = Vector2(70.2587, -261.73657)
 rotation = -3.5225236
 scale = Vector2(1.3092545, 0.203125)
-texture = ExtResource("1_hfkix")
+texture = ExtResource("2_3jr7h")
 
 [node name="Icon6" type="Sprite2D" parent="." unique_id=1945220453]
-position = Vector2(-75, -146)
+position = Vector2(-72.7413, -266.73663)
 rotation = -2.7463098
 scale = Vector2(1.3092545, 0.203125)
-texture = ExtResource("1_hfkix")
+texture = ExtResource("2_3jr7h")
 
 [node name="Icon9" type="Sprite2D" parent="." unique_id=422952678]
-position = Vector2(-3.8146973e-06, 76)
+position = Vector2(2.2586942, -44.736603)
 scale = Vector2(0.3046875, 0.6171875)
-texture = ExtResource("1_hfkix")
+texture = ExtResource("2_3jr7h")

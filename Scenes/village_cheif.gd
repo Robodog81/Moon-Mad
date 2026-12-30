@@ -12,6 +12,8 @@ func _physics_process(delta: float) -> void:
 		player_pos = player.global_position
 		
 		if player_pos.distance_to(global_position) < 200:
-			$Enemy1/Sprite2D.visible = randf() > 0.5
+			$Enemy1/RichTextLabel.visible = true
 			if Input.is_action_just_pressed("Interact"):
 				print("hello world")
+		else:
+			$Enemy1/RichTextLabel.visible = false

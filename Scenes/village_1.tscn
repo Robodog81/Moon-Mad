@@ -5,11 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://bmogi84m203uo" path="res://Scenes/enemy_1.tscn" id="3_o7a2x"]
 [ext_resource type="PackedScene" uid="uid://dqshu6pc86jyb" path="res://Scenes/village_cheif.tscn" id="4_jfbvk"]
 [ext_resource type="PackedScene" uid="uid://dhvpb73irruy6" path="res://Scenes/dialog.tscn" id="5_26m6e"]
+[ext_resource type="PackedScene" uid="uid://r2eaybtfjwvc" path="res://Scenes/house.tscn" id="6_t5iom"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtc6d"]
 size = Vector2(248, 150)
 
 [node name="Village1" type="Node2D" unique_id=515272526]
+y_sort_enabled = true
 script = ExtResource("1_26m6e")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1921259424]
@@ -34,9 +36,11 @@ offset_right = 236.0
 offset_bottom = 139.0
 
 [node name="Player" parent="." unique_id=1606179704 instance=ExtResource("1_t6g3o")]
+y_sort_enabled = true
 
 [node name="Enemy 1" parent="." unique_id=990412800 instance=ExtResource("3_o7a2x")]
-position = Vector2(455, -45)
+y_sort_enabled = true
+position = Vector2(-60, 147)
 
 [node name="VillageCheif" parent="." unique_id=618261834 instance=ExtResource("4_jfbvk")]
 position = Vector2(281, 319)
@@ -48,5 +52,8 @@ position = Vector2(281, 319)
 [node name="Timer" type="Timer" parent="." unique_id=970776638]
 wait_time = 2.0
 autostart = true
+
+[node name="House" parent="." unique_id=33936303 instance=ExtResource("6_t5iom")]
+position = Vector2(267, 5)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
