@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://du4ntvju53gtb" path="res://Assets/Dialog/Normal Maps/LatchR_n.png" id="11_gkwrw"]
 [ext_resource type="Texture2D" uid="uid://b1dp5c72urheb" path="res://Assets/Dialog/Normal Maps/Centre_n.png" id="13_e7lv4"]
 [ext_resource type="FontFile" uid="uid://bwqbexxgtj3sd" path="res://Assets/scratchy-scribbles.ttf" id="14_lclun"]
+[ext_resource type="AudioStream" uid="uid://dfe8oakhcik8o" path="res://Assets/Sounds/Click.wav" id="15_vh8rv"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_26m6e"]
 diffuse_texture = ExtResource("2_37fld")
@@ -60,7 +61,7 @@ script = ExtResource("1_rxi5t")
 [node name="Layer" type="CanvasLayer" parent="." unique_id=25495124]
 
 [node name="MixLight" type="DirectionalLight2D" parent="Layer" unique_id=332780231]
-position = Vector2(1959, 1112)
+position = Vector2(1959, 1131)
 color = Color(1, 0.65, 0.65, 1)
 energy = 0.5
 blend_mode = 2
@@ -68,13 +69,14 @@ range_layer_min = 1
 range_layer_max = 1
 
 [node name="AddLight" type="DirectionalLight2D" parent="Layer" unique_id=192368173]
-position = Vector2(1959, 1112)
+position = Vector2(1959, 1131)
 color = Color(1, 0.65, 0.65, 1)
 energy = 1.03
 range_layer_min = 1
 range_layer_max = 1
 
 [node name="GearsL" type="Marker2D" parent="Layer" unique_id=2042809317]
+position = Vector2(0, 19)
 
 [node name="Gear1" type="Sprite2D" parent="Layer/GearsL" unique_id=1051003789]
 position = Vector2(167, 875)
@@ -95,6 +97,7 @@ texture = SubResource("CanvasTexture_y6rcn")
 offset = Vector2(51, 0)
 
 [node name="GearsR" type="Marker2D" parent="Layer" unique_id=1922947797]
+position = Vector2(0, 19)
 
 [node name="Gear3" type="Sprite2D" parent="Layer/GearsR" unique_id=826244167]
 position = Vector2(1743, 875)
@@ -115,26 +118,33 @@ texture = SubResource("CanvasTexture_2bvuo")
 offset = Vector2(-51, 1)
 
 [node name="Centre" type="Sprite2D" parent="Layer" unique_id=1127816725]
-position = Vector2(960, 864)
+position = Vector2(960, 883)
 texture = SubResource("CanvasTexture_ofp2y")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Layer/Centre" unique_id=721093494]
 material = SubResource("CanvasItemMaterial_lclun")
+clip_contents = false
 anchors_preset = -1
-anchor_left = 0.12708181
-anchor_top = 0.18101051
+anchor_left = 0.127
+anchor_top = 0.209
 anchor_right = 0.8689182
 anchor_bottom = 0.7984797
-offset_left = -635.648
-offset_top = -333.734
+offset_left = -635.54395
+offset_top = -333.40298
 offset_right = -636.264
 offset_bottom = -333.58594
 theme_override_colors/default_color = Color(0.20575106, 0.1609919, 0.10126489, 1)
 theme_override_colors/font_shadow_color = Color(0.49772036, 0.40159804, 0.28058574, 1)
 theme_override_fonts/normal_font = ExtResource("14_lclun")
-theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/normal_font_size = 70
 text = "Traveler, please help us.
 
 Our village is in danger"
+fit_content = true
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=636654949]
+stream = ExtResource("15_vh8rv")
+volume_db = -4.491
+max_polyphony = 1000

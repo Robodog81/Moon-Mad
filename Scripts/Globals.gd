@@ -2,6 +2,8 @@ extends Node
 
 var advance_time = false
 var time_of_day = 0
+var dialog_active = false
+var dialog_contents = ""
 
 var day_phase = 0
 

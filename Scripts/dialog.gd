@@ -3,9 +3,14 @@ extends Node2D
 var transition_progress = 0
 var time = 0.0
 var pan_dir = 1
+var last_click = 0
+var last_pos = 0
+
+var active_running = false
 
 const start_y = 1450
 const end_y = 865
+const CLICKAMT = 7
 
 func _ready() -> void:
 	pass
@@ -13,16 +18,25 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	time += 1
+	if Global.dialog_active:
+		active_running = true
+		Global.dialog_active = false
+		if pan_dir == 1:
+			$Layer/Centre/RichTextLabel.text = Global.dialog_contents
+	
 	#transition_progress = (sin(time / 70) + 1) / 2.0
-	if pan_dir == 1:
-		#transition_progress += 0.005
-		if transition_progress > 1.3:
-			pan_dir = 0
-	else:
-		transition_progress -= 0.005
-		if transition_progress < -0.3:
-			pan_dir = 1
+	if active_running:
+		if pan_dir == 1:
+			transition_progress += 0.006
+			if transition_progress > 1:
+				pan_dir = 0
+				active_running = false
+		else:
+			transition_progress -= 0.006
+			if transition_progress < 0.33:
+				pan_dir = 1
+				$Layer/Centre/RichTextLabel.text = Global.dialog_contents
+				
 	
 	var transition_val = clamp(transition_progress, 0, 1)
 			
@@ -30,6 +44,13 @@ func _process(delta: float) -> void:
 	var centre_progress = smoothstep(0, 1, clamp(transition_val * 1.5 - 0.5, 0, 1))
 	var gear_progress = gear_cover_progress * 0.5 + centre_progress
 	var latch_progress = smoothstep(0, 1, clamp(transition_val * 20 - 6.1665, 0, 1))
+	
+	var speed = abs(last_pos - gear_progress)
+	if !round(gear_progress * CLICKAMT) == last_click:
+		last_click = round(gear_progress * CLICKAMT)
+		$Click.pitch_scale = 0.6 + speed * 5
+		$Click.play()
+	last_pos = gear_progress
 	
 	$Layer/Centre.position.y = start_y - (centre_progress * (start_y - end_y))
 	
