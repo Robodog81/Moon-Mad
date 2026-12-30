@@ -8,4 +8,4 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$CanvasLayer/CelestialBgCentred.rotation = (Global.time_of_day / 3) -160
+	$CanvasLayer/CelestialBgCentred.rotation = deg_to_rad(Global.time_of_day) -deg_to_rad(156.0)

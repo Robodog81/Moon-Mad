@@ -9,11 +9,13 @@ var dialog_active = false
 var dialog_contents = ""
 var dialog_close = false
 var dailog_animation_active = false
+var dialog_open = false
 
 func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	if advance_time:
-		time_of_day += delta
-		print(time_of_day)
+	if time_of_day == 180:
+		day_phase = 2
+	elif time_of_day > 90:
+		day_phase = 1

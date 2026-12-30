@@ -8,7 +8,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	await get_tree().create_timer(2.0).timeout
 	var tween = get_tree().create_tween()
-	tween.tween_property($CanvasLayer/ColorRect, "modulate:a", 0, 5)
+	tween.tween_property($CanvasLayer/ColorRect, "modulate:a", 0, 2)
 
 func spawn_enemy(position: Vector2, type: int) -> void:
 	var new_enemy = enemy_1_scene.instantiate()

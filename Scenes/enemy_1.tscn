@@ -5,7 +5,10 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ovk8a"]
 radius = 25.0
-height = 58.0
+height = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jtc6d"]
+radius = 21.2
 
 [node name="Enemy 1" type="Node2D" unique_id=990412800]
 
@@ -25,5 +28,10 @@ shape = SubResource("CapsuleShape2D_ovk8a")
 
 [node name="HurtTimer" type="Timer" parent="Enemy1" unique_id=1253439280]
 wait_time = 0.4
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="Enemy1" unique_id=1492993949]
+position = Vector2(3, -21)
+shape = SubResource("CircleShape2D_jtc6d")
+target_position = Vector2(0, 36)
 
 [connection signal="timeout" from="Enemy1/HurtTimer" to="Enemy1" method="_on_hurt_timer_timeout"]

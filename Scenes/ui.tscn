@@ -16,7 +16,7 @@ script = ExtResource("1_2246s")
 
 [node name="CelestialBgCentred" type="Sprite2D" parent="CanvasLayer" unique_id=485773071]
 position = Vector2(1759.0001, 165)
-rotation = -2.7925267
+rotation = -2.7271261
 scale = Vector2(0.15789458, 0.15789455)
 texture = SubResource("CanvasTexture_m6e0p")
 

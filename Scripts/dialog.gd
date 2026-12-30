@@ -23,6 +23,7 @@ func _process(delta: float) -> void:
 		active_running = true
 		Global.dialog_active = false
 		finish = false
+		Global.dialog_open = true
 		if pan_dir == 1:
 			$Layer/Centre/RichTextLabel.text = Global.dialog_contents
 	
@@ -49,6 +50,7 @@ func _process(delta: float) -> void:
 					pan_dir = 1
 					$Layer/Centre/RichTextLabel.text = Global.dialog_contents
 					active_running = false
+					Global.dialog_open = false
 			else:
 				if transition_progress < 0.33:
 					pan_dir = 1

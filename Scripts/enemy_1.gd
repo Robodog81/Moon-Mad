@@ -1,11 +1,12 @@
 extends CharacterBody2D
 
+@onready var shape_cast: ShapeCast2D = $ShapeCast2D
+
 var player
 var player_pos
 var stunned = false
 var hurt_timer
 var just_hit
-var is_mad = false
 var home_pos
 var target_pos
 
@@ -22,24 +23,56 @@ func _physics_process(delta: float) -> void:
 	move()
 		
 	hurt_and_damage()
-	
-	move_and_slide()
 
 func move() -> void:
-	if is_mad:
+	if Global.day_phase == 2:
+		# mad and attacking the player
 		if player && !stunned:
 			# if player is located and the enemy is not stunned, move towards the player
 			player_pos = player.global_position
-			velocity += (player_pos - global_position).normalized() * 180
+			$".".visible = true
+			$CollisionShape2D.disabled = false
+			
+			shape_cast.target_position = (player_pos - global_position).normalized() * 100
+			if shape_cast.is_colliding() && !(shape_cast.get_collider(0).name == "CharacterBody2D"):
+				velocity = ((player_pos - global_position).normalized() * 180).rotated(deg_to_rad(90)) * 2
+			else:
+				velocity += (player_pos - global_position).normalized() * 180
 			velocity *= 0.4
+
 		else:
 			# don't move
 			velocity *= 0
-	else :
+	elif  Global.day_phase == 1:
+		# run to houses as night falls
+		target_pos = home_pos
+		velocity += (target_pos - global_position).normalized() * 5
+		velocity *= 0.94
+			
+		if global_position.distance_to(home_pos) < 3:
+			# disappear when at the door and stop moving
+			velocity *= 0.0
+			$".".visible = false
+			$CollisionShape2D.disabled = true
+		else:
+			$".".visible = true
+			$CollisionShape2D.disabled = false
+	else:
+		# day phase 0
+		# normal wandering arund house entrance
 		if randf() < 0.01:
 			target_pos = home_pos + Vector2((randf() - 0.5) * 300, randf() * 150)
 		velocity += (target_pos - global_position).normalized() * 4
 		velocity *= 0.94
+		if global_position.distance_to(home_pos) < 3:
+			# disappear when at the door
+			$".".visible = false
+			$CollisionShape2D.disabled = true
+		else:
+			$".".visible = true
+			$CollisionShape2D.disabled = false
+		
+	move_and_slide()
 
 func hurt_and_damage() -> void:
 	if just_hit:		
