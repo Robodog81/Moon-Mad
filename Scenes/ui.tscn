@@ -3,11 +3,22 @@
 [ext_resource type="Script" uid="uid://duffiqgcbg4ya" path="res://Scripts/ui.gd" id="1_2246s"]
 [ext_resource type="Texture2D" uid="uid://30avh44sik1q" path="res://Assets/Intro/Celestial_BG_Centred.svg" id="1_fyqef"]
 [ext_resource type="Texture2D" uid="uid://bcp7kb0ky7mhd" path="res://Assets/Intro/Laigter/Celestial_BG_Centred_n.png" id="2_m6e0p"]
-[ext_resource type="Texture2D" uid="uid://4vvg6fpahbpe" path="res://Assets/icon.svg" id="3_nf4gj"]
+[ext_resource type="Texture2D" uid="uid://br1o0e1ojd64l" path="res://Assets/Intro/UI layout.svg" id="4_q7pk6"]
+[ext_resource type="Texture2D" uid="uid://c63k26ppbtotp" path="res://Assets/Intro/Better health weel.svg" id="5_m78vo"]
+[ext_resource type="Texture2D" uid="uid://dobv68l4m48mf" path="res://Assets/Intro/Laigter/Better health weel_n.png" id="5_smcll"]
+[ext_resource type="Texture2D" uid="uid://iia43o01b2kv" path="res://Assets/Intro/Laigter/UI layout_n.png" id="7_ryf15"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_m6e0p"]
 diffuse_texture = ExtResource("1_fyqef")
 normal_texture = ExtResource("2_m6e0p")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_smcll"]
+diffuse_texture = ExtResource("5_m78vo")
+normal_texture = ExtResource("5_smcll")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_nt8jn"]
+diffuse_texture = ExtResource("4_q7pk6")
+normal_texture = ExtResource("7_ryf15")
 
 [node name="UI" type="Node2D" unique_id=1630664182]
 script = ExtResource("1_2246s")
@@ -20,82 +31,10 @@ rotation = -2.7271261
 scale = Vector2(0.15789458, 0.15789455)
 texture = SubResource("CanvasTexture_m6e0p")
 
-[node name="Icon" type="Sprite2D" parent="CanvasLayer" unique_id=1946773724]
-position = Vector2(1759, 162.99988)
-rotation = 0.7853982
-scale = Vector2(3.5625, 0.2265625)
-texture = ExtResource("3_nf4gj")
+[node name="BetterHealthWeel" type="Sprite2D" parent="CanvasLayer" unique_id=723173049]
+position = Vector2(169, 170)
+texture = SubResource("CanvasTexture_smcll")
 
-[node name="Icon4" type="Sprite2D" parent="CanvasLayer" unique_id=1667910549]
-position = Vector2(1788, 176)
-rotation = 3.1415927
-scale = Vector2(2.243979, 0.2265625)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon5" type="Sprite2D" parent="CanvasLayer" unique_id=1216904231]
-position = Vector2(1743, 132)
-rotation = 1.5707964
-scale = Vector2(2.3476312, 0.2265625)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon6" type="Sprite2D" parent="CanvasLayer" unique_id=676750087]
-position = Vector2(1954, -28.999992)
-rotation = 2.3561945
-scale = Vector2(2.3476312, 0.2265625)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon2" type="Sprite2D" parent="CanvasLayer" unique_id=1762704648]
-position = Vector2(1898, 351.00003)
-rotation = 1.3089969
-scale = Vector2(1.3213067, 0.2265625)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon3" type="Sprite2D" parent="CanvasLayer" unique_id=1800977166]
-position = Vector2(1572.9999, 21.999916)
-rotation = 0.2617994
-scale = Vector2(1.3213067, 0.2265625)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon7" type="Sprite2D" parent="CanvasLayer" unique_id=564158781]
-position = Vector2(149, 157)
-rotation = 2.3561945
-scale = Vector2(3.5625, 0.2265625)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon8" type="Sprite2D" parent="CanvasLayer" unique_id=1429334156]
-position = Vector2(142.00002, 173)
-rotation = 3.1415927
-scale = Vector2(2.243979, 0.2265625)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon9" type="Sprite2D" parent="CanvasLayer" unique_id=1575103794]
-position = Vector2(189.00002, 143.00003)
-rotation = 1.5707964
-scale = Vector2(2.3476312, 0.2265625)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon10" type="Sprite2D" parent="CanvasLayer" unique_id=574065630]
-position = Vector2(-22.999998, -27.999998)
-rotation = 0.7853982
-scale = Vector2(2.3476312, 0.2265625)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon11" type="Sprite2D" parent="CanvasLayer" unique_id=791487304]
-position = Vector2(2.0000076, 357)
-rotation = 1.8325958
-scale = Vector2(1.3213067, 0.2265625)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon12" type="Sprite2D" parent="CanvasLayer" unique_id=1070543042]
-position = Vector2(352.99997, 25)
-rotation = -0.2617994
-scale = Vector2(1.3213067, 0.2265625)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon13" type="Sprite2D" parent="CanvasLayer" unique_id=2094844124]
-position = Vector2(1918, 0)
-texture = ExtResource("3_nf4gj")
-
-[node name="Icon14" type="Sprite2D" parent="CanvasLayer" unique_id=665680374]
-position = Vector2(-1, 2)
-texture = ExtResource("3_nf4gj")
+[node name="UiLayout" type="Sprite2D" parent="CanvasLayer" unique_id=306890098]
+position = Vector2(964, 225)
+texture = SubResource("CanvasTexture_nt8jn")
