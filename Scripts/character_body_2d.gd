@@ -21,6 +21,7 @@ func attacks() -> void:
 			attack_cooldown.start()
 	
 	if attack_timer.time_left > 0 :
+		$Attack/AnimatedSprite2D.play("swing")
 		attack_sprite.visible = true
 		$Attack/CollisionPolygon2D.disabled = false
 	else :

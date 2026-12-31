@@ -22,7 +22,10 @@
 [ext_resource type="Texture2D" uid="uid://b4wnf0vphhe33" path="res://Assets/Player/right 3.svg" id="19_sbwqj"]
 [ext_resource type="Texture2D" uid="uid://rwc85e88wfsk" path="res://Assets/Player/right 4.svg" id="20_xwi16"]
 [ext_resource type="Texture2D" uid="uid://bar78vi3gp6dc" path="res://Assets/Player/right 5.svg" id="21_sweqm"]
-[ext_resource type="Texture2D" uid="uid://4vvg6fpahbpe" path="res://Assets/icon.svg" id="22_wpjfl"]
+[ext_resource type="Texture2D" uid="uid://1s4uk7oqcxf4" path="res://Assets/Sword/costume2 (9).svg" id="23_0gysh"]
+[ext_resource type="Texture2D" uid="uid://cuvtlf28yrf0c" path="res://Assets/Sword/costume4 (3).svg" id="24_vfarp"]
+[ext_resource type="Texture2D" uid="uid://2sht8i81fy6h" path="res://Assets/Sword/costume6 (4).svg" id="25_y6uwr"]
+[ext_resource type="Texture2D" uid="uid://cthrvduwb0o57" path="res://Assets/Sword/costume7 (3).svg" id="26_83xs0"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jtc6d"]
 animations = [{
@@ -120,6 +123,32 @@ func _on_body_entered(body: Node2D) -> void:
 		print(\"HIT\", randf())
 "
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_sp3jv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_0gysh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_vfarp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_y6uwr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_83xs0")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"swing",
+"speed": 12.0
+}]
+
 [node name="Player" type="Node2D" unique_id=1606179704]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=616910336 groups=["player"]]
@@ -156,24 +185,12 @@ script = SubResource("GDScript_wpjfl")
 position = Vector2(3, 11)
 polygon = PackedVector2Array(16, -28, 82, -71, 101, -11, 81, 48, 16, 5)
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D/Attack" unique_id=1913476858]
-
-[node name="Icon" type="Sprite2D" parent="CharacterBody2D/Attack" unique_id=1531693216]
-position = Vector2(61.000004, 1)
-scale = Vector2(0.6484375, 0.171875)
-texture = ExtResource("22_wpjfl")
-
-[node name="Icon2" type="Sprite2D" parent="CharacterBody2D/Attack" unique_id=2060092894]
-position = Vector2(54.000004, 25)
-rotation = 0.5235988
-scale = Vector2(0.6484375, 0.171875)
-texture = ExtResource("22_wpjfl")
-
-[node name="Icon3" type="Sprite2D" parent="CharacterBody2D/Attack" unique_id=1276000866]
-position = Vector2(53.000004, -25.999998)
-rotation = -0.5235988
-scale = Vector2(0.6484375, 0.171875)
-texture = ExtResource("22_wpjfl")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D/Attack" unique_id=1426526063]
+position = Vector2(65, 3)
+sprite_frames = SubResource("SpriteFrames_sp3jv")
+animation = &"swing"
+frame = 5
+frame_progress = 1.0
 
 [node name="AttackTimer" type="Timer" parent="CharacterBody2D/Attack" unique_id=677804949]
 wait_time = 0.3

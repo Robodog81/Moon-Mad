@@ -18,7 +18,10 @@ var returning_home = false
 var health = 50
 var dialog_index = 0
 var dialog = [
-	"Hello player, glad you came \n \n Our village needs your help"]
+	"Hello, lucky you came \n \n Our village needs your help",
+	"Every night people go missing \n \n We belive it is the monsters of the moon",
+	"We just wake up sometimes and someone is gone...",
+	"Oh look, night is falling\nI will head inside to saftey \n \n The village is counting on you",]
 	
 
 func _ready():
