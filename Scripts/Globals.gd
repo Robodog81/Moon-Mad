@@ -10,6 +10,9 @@ var dialog_contents = ""
 var dialog_close = false
 var dailog_animation_active = false
 var dialog_open = false
+# player
+var player_max_health = 50
+var player_health = player_max_health
 
 func _ready() -> void:
 	pass

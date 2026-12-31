@@ -28,6 +28,8 @@ func _ready():
 func _physics_process(delta: float) -> void:
 	move()
 	hurt_and_damage()
+	if health < 11:
+		line_to_home()
 
 func move() -> void:
 	if Global.day_phase == 2:
@@ -40,37 +42,44 @@ func move() -> void:
 			
 			shape_cast.target_position = (player_pos - global_position).normalized() * 100
 
-			if shape_cast.is_colliding() && !(shape_cast.get_collider(0).name == "CharacterBody2D"):
-				var normal = shape_cast.get_collision_normal(0)
-				var distance_pos_90 = player_pos.distance_to(global_position + normal.rotated(deg_to_rad(90))) * 10
-				var distance_neg_90 = player_pos.distance_to(global_position + normal.rotated(deg_to_rad(-90))) * 10
-				if swap_amt > 4:
-					dir_timer.start()
-					
-				if distance_pos_90 < distance_neg_90 || dir_timer.time_left > 0.0:
-					# turning pos 90 is closer
-					if last_dir == -90:
-						# if it just swapped
-						swap_timer.start()
-						if swap_timer.time_left > 0.0:
-							# if time since last swap is small
-							swap_amt += 1
-							
-					velocity += normal.rotated(deg_to_rad(90)) * 180
-					last_dir = 90
+			if shape_cast.is_colliding():
+				var collider = shape_cast.get_collider(0)
+				if !(collider == null) && !(collider.name == "CharacterBody2D"):
+					var normal = shape_cast.get_collision_normal(0)
+					var distance_pos_90 = player_pos.distance_to(global_position + normal.rotated(deg_to_rad(90))) * 10
+					var distance_neg_90 = player_pos.distance_to(global_position + normal.rotated(deg_to_rad(-90))) * 10
+					if swap_amt > 4:
+						dir_timer.start()
+						
+					if distance_pos_90 < distance_neg_90 || dir_timer.time_left > 0.0:
+						# turning pos 90 is closer
+						if last_dir == -90:
+							# if it just swapped
+							swap_timer.start()
+							if swap_timer.time_left > 0.0:
+								# if time since last swap is small
+								swap_amt += 1
+								
+						velocity += normal.rotated(deg_to_rad(90)) * 180
+						last_dir = 90
+					else:
+						if last_dir == 90:
+							# if it just swapped
+							swap_timer.start()
+							if swap_timer.time_left > 0.0:
+								# if time since last swap is small
+								swap_amt += 1
+								
+						velocity += normal.rotated(deg_to_rad(-90)) * 180
+						last_dir = -90
+		
+		
 				else:
-					if last_dir == 90:
-						# if it just swapped
-						swap_timer.start()
-						if swap_timer.time_left > 0.0:
-							# if time since last swap is small
-							swap_amt += 1
-							
-					velocity += normal.rotated(deg_to_rad(-90)) * 180
-					last_dir = -90
+					velocity += (player_pos - global_position).normalized() * 180
+				velocity *= 0.4
 			else:
 				velocity += (player_pos - global_position).normalized() * 180
-			velocity *= 0.4
+				velocity *= 0.4
 			
 		else:
 			# don't move
@@ -120,6 +129,10 @@ func hurt_and_damage() -> void:
 		# remove the enemy
 		queue_free()
 		print("Dead")
+
+func line_to_home() -> void:
+	$Line2D.set_point_position(0, $Line2D.to_local(global_position))
+	$Line2D.set_point_position(1, $Line2D.to_local(home_pos - Vector2(0, 55)))
 
 func _on_hurt_timer_timeout() -> void:
 	stunned = false

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
+const SPEED = 200.0
 
 @onready var attack_timer = $Attack/AttackTimer
 @onready var attack_cooldown = $Attack/AttackCooldown
@@ -9,7 +9,8 @@ const SPEED = 300.0
 func _physics_process(delta: float) -> void:
 	# main loop 
 	move_and_animate()
-	attacks()	
+	attacks()
+	check_for_damage()
 	
 func attacks() -> void:
 	if Input.is_action_just_pressed("Attack") && attack_cooldown.time_left == 0.0:
@@ -52,6 +53,15 @@ func move_and_animate() -> void:
 			velocity.y = move_toward(velocity.y, 0, SPEED)
 		move_and_slide()
 		
+func check_for_damage() -> void:
+	for i in range(get_slide_collision_count()):
+		var collision := get_slide_collision(i)
+		var collider := collision.get_collider()
+		if collider is Node and collider.is_in_group("enemies"):
+			if $DamageTimer.time_left == 0:
+				Global.player_health -= 10
+				$DamageTimer.start()
+				$HurtSound.play()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):

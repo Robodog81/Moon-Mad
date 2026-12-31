@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccgfkx3it6uux"]
 
 [ext_resource type="Script" uid="uid://cppl0hi6g8fkw" path="res://Scripts/character_body_2d.gd" id="1_olqyp"]
+[ext_resource type="AudioStream" uid="uid://b10thp17fti67" path="res://Assets/Sounds/universfield-punch-impact-hit-567196.mp3" id="2_bi64h"]
 [ext_resource type="Texture2D" uid="uid://loyv26q81quj" path="res://Assets/Player/backward 1.svg" id="2_wpjfl"]
 [ext_resource type="Texture2D" uid="uid://d12kg75eyof85" path="res://Assets/Player/backward 2.svg" id="3_bi64h"]
 [ext_resource type="Texture2D" uid="uid://cvtnhy152mfs6" path="res://Assets/Player/backward 3.svg" id="4_2ijsl"]
@@ -125,6 +126,11 @@ func _on_body_entered(body: Node2D) -> void:
 position = Vector2(-3, -15)
 script = ExtResource("1_olqyp")
 
+[node name="HurtSound" type="AudioStreamPlayer" parent="CharacterBody2D" unique_id=748993947]
+stream = ExtResource("2_bi64h")
+volume_db = -5.0
+pitch_scale = 0.83
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1192669494]
 position = Vector2(3, -21)
 sprite_frames = SubResource("SpriteFrames_jtc6d")
@@ -137,6 +143,10 @@ shape = SubResource("CapsuleShape2D_jtc6d")
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1160262167]
 position_smoothing_enabled = true
+
+[node name="DamageTimer" type="Timer" parent="CharacterBody2D" unique_id=2072301710]
+wait_time = 0.75
+one_shot = true
 
 [node name="Attack" type="Area2D" parent="CharacterBody2D" unique_id=390716414]
 position = Vector2(3, -21)
