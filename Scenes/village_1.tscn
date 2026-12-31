@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ccgfkx3it6uux" path="res://Scenes/player.tscn" id="1_t6g3o"]
 [ext_resource type="PackedScene" uid="uid://dhvpb73irruy6" path="res://Scenes/dialog.tscn" id="5_26m6e"]
 [ext_resource type="PackedScene" uid="uid://dqfv77i0ki16p" path="res://Scenes/ui.tscn" id="5_dh4fr"]
+[ext_resource type="FontFile" uid="uid://bwqbexxgtj3sd" path="res://Assets/scratchy-scribbles.ttf" id="5_t5iom"]
 [ext_resource type="PackedScene" uid="uid://r2eaybtfjwvc" path="res://Scenes/house.tscn" id="6_t5iom"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sp3jv"]
@@ -36,6 +37,20 @@ offset_top = -667.0
 offset_right = 2967.0
 offset_bottom = 1745.0
 color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/ColorRect" unique_id=1184798235]
+clip_contents = false
+layout_mode = 0
+offset_left = 1262.0
+offset_top = 799.0
+offset_right = 2865.0
+offset_bottom = 1647.0
+theme_override_colors/default_color = Color(0.16, 0.006400003, 0.006400003, 1)
+theme_override_colors/font_shadow_color = Color(0.34, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_t5iom")
+theme_override_font_sizes/normal_font_size = 120
+text = "Test"
+horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=970776638]
 wait_time = 2.0

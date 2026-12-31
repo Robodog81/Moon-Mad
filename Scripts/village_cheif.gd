@@ -165,7 +165,6 @@ func line_to_home() -> void:
 	$Line2D.set_point_position(1, $Line2D.to_local(home_pos - Vector2(0, 55)))
 
 func check_for_return_home() -> void:
-	print("dist home", global_position.distance_to(home_pos))
 	if global_position.distance_to(home_pos) < 150:
 		returning_home = true
 		print("going Home!!!")
