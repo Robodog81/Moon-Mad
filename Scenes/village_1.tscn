@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bvdkk5ya74fhl" path="res://Scripts/village_1.gd" id="1_26m6e"]
 [ext_resource type="PackedScene" uid="uid://ccgfkx3it6uux" path="res://Scenes/player.tscn" id="1_t6g3o"]
+[ext_resource type="PackedScene" uid="uid://bmogi84m203uo" path="res://Scenes/enemy_1.tscn" id="3_o7a2x"]
 [ext_resource type="PackedScene" uid="uid://dqshu6pc86jyb" path="res://Scenes/village_cheif.tscn" id="4_jfbvk"]
 [ext_resource type="PackedScene" uid="uid://dhvpb73irruy6" path="res://Scenes/dialog.tscn" id="5_26m6e"]
 [ext_resource type="PackedScene" uid="uid://dqfv77i0ki16p" path="res://Scenes/ui.tscn" id="5_dh4fr"]
@@ -22,9 +23,6 @@ color = Color(0.064959995, 0.16, 0.030399999, 1)
 [node name="Player" parent="." unique_id=1606179704 instance=ExtResource("1_t6g3o")]
 y_sort_enabled = true
 
-[node name="VillageCheif" parent="." unique_id=618261834 instance=ExtResource("4_jfbvk")]
-position = Vector2(281, 319)
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1726668581]
 
 [node name="UI" parent="CanvasLayer" unique_id=1630664182 instance=ExtResource("5_dh4fr")]
@@ -44,12 +42,19 @@ wait_time = 2.0
 autostart = true
 
 [node name="House" parent="." unique_id=33936303 instance=ExtResource("6_t5iom")]
-position = Vector2(267, 5)
+position = Vector2(402, -115)
+enemy_1_scene = ExtResource("3_o7a2x")
+chief_scene = ExtResource("4_jfbvk")
 
 [node name="House2" parent="." unique_id=1571183427 instance=ExtResource("6_t5iom")]
-position = Vector2(-398, 187)
+position = Vector2(-512, 354)
+enemy_1_scene = ExtResource("3_o7a2x")
+chief_scene = ExtResource("4_jfbvk")
 
 [node name="House3" parent="." unique_id=1517240145 instance=ExtResource("6_t5iom")]
-position = Vector2(670, 251)
+position = Vector2(1026, 266)
+enemy_1_scene = ExtResource("3_o7a2x")
+chief_scene = ExtResource("4_jfbvk")
+house_type = 1
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

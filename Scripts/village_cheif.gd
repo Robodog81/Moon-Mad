@@ -14,7 +14,7 @@ var target_pos
 var last_dir = 90
 var swap_amt = 0
 
-var health = 30
+var health = 50
 var dialog_index = 0
 var dialog = [
 	"Hello player, glad you came \n \n Our village needs your help"]
@@ -30,6 +30,7 @@ func _ready():
 	
 func _physics_process(delta: float) -> void:
 	move()
+	hurt_and_damage()
 	if player:
 		# if the player is found
 		player_pos = player.global_position
@@ -109,7 +110,7 @@ func move() -> void:
 		velocity += (target_pos - global_position).normalized() * 5
 		velocity *= 0.94
 			
-		if global_position.distance_to(home_pos) < 3:
+		if global_position.distance_to(home_pos) < 6:
 			# disappear when at the door and stop moving
 			velocity *= 0.0
 			$".".visible = false
@@ -117,21 +118,14 @@ func move() -> void:
 		else:
 			$".".visible = true
 			$CollisionShape2D.disabled = false
-	#else:
-	#	# day phase 0
-	#	# normal wandering arund house entrance
-	#	if randf() < 0.01:
-	#		target_pos = home_pos + Vector2((randf() - 0.5) * 300, randf() * 150)
-	#	velocity += (target_pos - global_position).normalized() * 4
-	#	velocity *= 0.94
-	#	if global_position.distance_to(home_pos) < 3:
-	#		# disappear when at the door
-	#		$".".visible = false
-	#		$CollisionShape2D.disabled = true
-	#	else:
-	#		$".".visible = true
-	#		$CollisionShape2D.disabled = false
+	else:
+		# day phase 0
+		# normal wandering arund house entrance
+		target_pos = home_pos + Vector2(30, 150)
 		
+		velocity += (target_pos - global_position).normalized() * 4
+		velocity *= 0.94
+	
 	move_and_slide()
 	
 func hurt_and_damage() -> void:

@@ -11,12 +11,13 @@ radius = 13.49
 radius = 32.0
 height = 64.0
 
-[node name="VillageCheif" type="Node2D" unique_id=618261834]
+[node name="VillageCheif" type="Node2D" unique_id=618261834 groups=["enemies"]]
 
-[node name="Enemy1" type="CharacterBody2D" parent="." unique_id=261724664]
+[node name="Enemy1" type="CharacterBody2D" parent="." unique_id=261724664 groups=["enemies"]]
 position = Vector2(-3, -4)
 motion_mode = 1
 wall_min_slide_angle = 0.0
+platform_on_leave = 2
 script = ExtResource("1_xngyo")
 
 [node name="HurtTimer" type="Timer" parent="Enemy1" unique_id=420279300]
@@ -59,3 +60,5 @@ one_shot = true
 [node name="DirOverride" type="Timer" parent="Enemy1" unique_id=2113502300]
 wait_time = 0.7
 one_shot = true
+
+[connection signal="timeout" from="Enemy1/HurtTimer" to="Enemy1" method="_on_hurt_timer_timeout"]

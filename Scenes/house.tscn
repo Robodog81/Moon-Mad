@@ -4,68 +4,148 @@
 [ext_resource type="Texture2D" uid="uid://4vvg6fpahbpe" path="res://Assets/icon.svg" id="2_3jr7h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtc6d"]
-size = Vector2(306, 232)
+size = Vector2(305.4826, 232)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sp3jv"]
+size = Vector2(539.4826, 223.47324)
 
 [node name="House" type="Node2D" unique_id=33936303]
 script = ExtResource("1_n87ef")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1029943782]
-position = Vector2(2.2586975, -120.73662)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=983110946]
-shape = SubResource("RectangleShape2D_jtc6d")
-
-[node name="Icon" type="Sprite2D" parent="." unique_id=1136980809]
+[node name="NormalHouse" type="Marker2D" parent="." unique_id=1474444463]
+visible = false
 position = Vector2(2.7587051, -78.2366)
 scale = Vector2(2.4296875, 1.1796875)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="NormalHouse" unique_id=1029943782]
+position = Vector2(-0.20579088, -36.026505)
+scale = Vector2(0.41157556, 0.8476821)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NormalHouse/StaticBody2D" unique_id=983110946]
+shape = SubResource("RectangleShape2D_jtc6d")
+
+[node name="Icon" type="Sprite2D" parent="NormalHouse" unique_id=1136980809]
 texture = ExtResource("2_3jr7h")
 
-[node name="Icon7" type="Sprite2D" parent="." unique_id=2099960705]
-position = Vector2(-72.2413, -222.73662)
-scale = Vector2(1.2734375, 1)
+[node name="Icon7" type="Sprite2D" parent="NormalHouse" unique_id=2099960705]
+position = Vector2(-30.86817, -122.490074)
+scale = Vector2(0.52411574, 0.8476821)
 texture = ExtResource("2_3jr7h")
 
-[node name="Icon8" type="Sprite2D" parent="." unique_id=1366231912]
-position = Vector2(77.2587, -218.73662)
-scale = Vector2(1.25, 1)
+[node name="Icon8" type="Sprite2D" parent="NormalHouse" unique_id=1366231912]
+position = Vector2(30.662374, -119.09934)
+scale = Vector2(0.51446944, 0.8476821)
 texture = ExtResource("2_3jr7h")
 
-[node name="Icon2" type="Sprite2D" parent="." unique_id=722882006]
-position = Vector2(-0.7413063, -288.73663)
-scale = Vector2(2.421875, 0.203125)
+[node name="Icon2" type="Sprite2D" parent="NormalHouse" unique_id=722882006]
+position = Vector2(-1.4405191, -178.4371)
+scale = Vector2(0.99678457, 0.17218544)
 texture = ExtResource("2_3jr7h")
 
-[node name="Icon3" type="Sprite2D" parent="." unique_id=1084728134]
-position = Vector2(-73.65557, -191.39381)
-rotation = -0.5235988
-scale = Vector2(1.3864423, 0.203125)
+[node name="Icon3" type="Sprite2D" parent="NormalHouse" unique_id=1084728134]
+position = Vector2(-31.450249, -95.92135)
+rotation = -0.87157184
+scale = Vector2(0.76780254, 0.15486498)
+skew = 0.5982653
 texture = ExtResource("2_3jr7h")
 
-[node name="Icon4" type="Sprite2D" parent="." unique_id=797010357]
-position = Vector2(78.51939, -188.92583)
-rotation = -2.6179938
-scale = Vector2(1.4343185, 0.203125)
+[node name="Icon4" type="Sprite2D" parent="NormalHouse" unique_id=797010357]
+position = Vector2(31.181246, -93.82928)
+rotation = -2.2700207
+scale = Vector2(0.7943161, 0.15486498)
+skew = -0.5982654
 texture = ExtResource("2_3jr7h")
 
-[node name="Icon10" type="Sprite2D" parent="." unique_id=710469169]
-position = Vector2(5.2586904, -150.73659)
-rotation = -3.1415927
-scale = Vector2(2.356399, 0.203125)
+[node name="Icon10" type="Sprite2D" parent="NormalHouse" unique_id=710469169]
+position = Vector2(1.0289328, -61.45694)
+rotation = 3.1415925
+scale = Vector2(0.96983624, 0.17218544)
 texture = ExtResource("2_3jr7h")
 
-[node name="Icon5" type="Sprite2D" parent="." unique_id=72019393]
-position = Vector2(70.2587, -261.73657)
-rotation = -3.5225236
-scale = Vector2(1.3092545, 0.203125)
+[node name="Icon5" type="Sprite2D" parent="NormalHouse" unique_id=72019393]
+position = Vector2(27.781347, -155.54965)
+rotation = 2.4518785
+scale = Vector2(0.6484485, 0.16283688)
+skew = 0.49765933
 texture = ExtResource("2_3jr7h")
 
-[node name="Icon6" type="Sprite2D" parent="." unique_id=1945220453]
-position = Vector2(-72.7413, -266.73663)
-rotation = -2.7463098
-scale = Vector2(1.3092545, 0.203125)
+[node name="Icon6" type="Sprite2D" parent="NormalHouse" unique_id=1945220453]
+position = Vector2(-31.073957, -159.78812)
+rotation = -2.4316914
+scale = Vector2(0.6557059, 0.16213584)
+skew = -0.51002157
 texture = ExtResource("2_3jr7h")
 
-[node name="Icon9" type="Sprite2D" parent="." unique_id=422952678]
-position = Vector2(2.2586942, -44.736603)
-scale = Vector2(0.3046875, 0.6171875)
+[node name="Icon9" type="Sprite2D" parent="NormalHouse" unique_id=422952678]
+position = Vector2(-0.20579225, 28.397354)
+scale = Vector2(0.12540193, 0.5231788)
+texture = ExtResource("2_3jr7h")
+
+[node name="ChiefHouse" type="Marker2D" parent="." unique_id=109186729]
+position = Vector2(2.7587051, -78.2366)
+scale = Vector2(2.4296875, 1.1796875)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="ChiefHouse" unique_id=1132743813]
+position = Vector2(-0.20579088, -36.026505)
+scale = Vector2(0.41157556, 0.8476821)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChiefHouse/StaticBody2D" unique_id=536111469]
+shape = SubResource("RectangleShape2D_sp3jv")
+
+[node name="Icon" type="Sprite2D" parent="ChiefHouse" unique_id=1918931719]
+scale = Vector2(1.7737622, 1)
+texture = ExtResource("2_3jr7h")
+
+[node name="Icon7" type="Sprite2D" parent="ChiefHouse" unique_id=2142614306]
+position = Vector2(-53.40551, -124.4087)
+scale = Vector2(0.9296566, 0.8476821)
+texture = ExtResource("2_3jr7h")
+
+[node name="Icon8" type="Sprite2D" parent="ChiefHouse" unique_id=358406865]
+position = Vector2(52.369408, -118.47494)
+scale = Vector2(0.91254646, 0.8476821)
+texture = ExtResource("2_3jr7h")
+
+[node name="Icon2" type="Sprite2D" parent="ChiefHouse" unique_id=66698400]
+position = Vector2(-1.4405191, -178.4371)
+scale = Vector2(1.7680588, 0.17218544)
+texture = ExtResource("2_3jr7h")
+
+[node name="Icon3" type="Sprite2D" parent="ChiefHouse" unique_id=1667475638]
+position = Vector2(-52.58235, -93.89215)
+rotation = -0.87157184
+scale = Vector2(1.3618991, 0.15486498)
+skew = 0.5982653
+texture = ExtResource("2_3jr7h")
+
+[node name="Icon4" type="Sprite2D" parent="ChiefHouse" unique_id=24772367]
+position = Vector2(53.19256, -95.5875)
+rotation = -2.2700207
+scale = Vector2(1.4089279, 0.15486498)
+skew = -0.5982654
+texture = ExtResource("2_3jr7h")
+
+[node name="Icon10" type="Sprite2D" parent="ChiefHouse" unique_id=1436771921]
+position = Vector2(1.0289328, -61.45694)
+rotation = 3.1415925
+scale = Vector2(1.720259, 0.17218544)
+texture = ExtResource("2_3jr7h")
+
+[node name="Icon5" type="Sprite2D" parent="ChiefHouse" unique_id=2136365044]
+position = Vector2(51.957832, -152.38223)
+rotation = 2.4518785
+scale = Vector2(1.1501935, 0.16283688)
+skew = 0.49765933
+texture = ExtResource("2_3jr7h")
+
+[node name="Icon6" type="Sprite2D" parent="ChiefHouse" unique_id=100450988]
+position = Vector2(-49.701332, -155.77295)
+rotation = -2.4316914
+scale = Vector2(1.1630664, 0.16213584)
+skew = -0.51002157
+texture = ExtResource("2_3jr7h")
+
+[node name="Icon9" type="Sprite2D" parent="ChiefHouse" unique_id=1774892474]
+position = Vector2(-0.20579225, 28.397354)
+scale = Vector2(0.22243321, 0.5231788)
 texture = ExtResource("2_3jr7h")

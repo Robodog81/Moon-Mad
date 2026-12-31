@@ -27,7 +27,6 @@ func _ready():
 
 func _physics_process(delta: float) -> void:
 	move()
-		
 	hurt_and_damage()
 
 func move() -> void:
