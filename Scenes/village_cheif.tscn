@@ -1,11 +1,26 @@
 [gd_scene format=3 uid="uid://dqshu6pc86jyb"]
 
-[ext_resource type="Texture2D" uid="uid://4vvg6fpahbpe" path="res://Assets/icon.svg" id="1_uw7cq"]
 [ext_resource type="Script" uid="uid://c682y4j0a1c1l" path="res://Scripts/village_cheif.gd" id="1_xngyo"]
+[ext_resource type="Texture2D" uid="uid://cq758fkrpe0ec" path="res://Assets/Entities/Chief1 (1).svg" id="2_aqo7y"]
 [ext_resource type="FontFile" uid="uid://bwqbexxgtj3sd" path="res://Assets/scratchy-scribbles.ttf" id="3_lyu6r"]
+[ext_resource type="Texture2D" uid="uid://daiogptu3yd8c" path="res://Assets/Entities/Chief2 (1).svg" id="3_quw1n"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lyu6r"]
 radius = 13.49
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jtc6d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_aqo7y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_quw1n")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gwyot"]
 radius = 32.0
@@ -34,10 +49,10 @@ position = Vector2(3, -28)
 shape = SubResource("CircleShape2D_lyu6r")
 target_position = Vector2(0, 36)
 
-[node name="Sprite2D" type="Sprite2D" parent="Enemy1" unique_id=2007641002]
-position = Vector2(3, -51.5)
-scale = Vector2(0.390625, 0.86718744)
-texture = ExtResource("1_uw7cq")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemy1" unique_id=1910257388]
+position = Vector2(5.000001, -40)
+scale = Vector2(0.6181817, 0.61818194)
+sprite_frames = SubResource("SpriteFrames_jtc6d")
 
 [node name="Camera2D" type="Camera2D" parent="Enemy1" unique_id=285652390]
 position_smoothing_enabled = true

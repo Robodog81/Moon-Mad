@@ -7,3 +7,4 @@
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1574091726]
 stream = ExtResource("1_fbmny")
 autoplay = true
+parameters/looping = false

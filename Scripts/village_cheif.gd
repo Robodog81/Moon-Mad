@@ -142,6 +142,10 @@ func move() -> void:
 		velocity += (target_pos - global_position).normalized() * 4
 		velocity *= 0.94
 	
+	if velocity.length() > 5:
+		$AnimatedSprite2D.play("default")
+	else:
+		$AnimatedSprite2D.pause()
 	move_and_slide()
 	
 func hurt_and_damage() -> void:
@@ -185,7 +189,13 @@ func move_home() -> void:
 	else:
 		$".".visible = true
 		$CollisionShape2D.disabled = false
+		
+	if velocity.length() > 5:
+		$AnimatedSprite2D.play("default")
+	else:
+		$AnimatedSprite2D.pause()
 	move_and_slide()
+
 
 func _on_hurt_timer_timeout() -> void:
 	stunned = false
