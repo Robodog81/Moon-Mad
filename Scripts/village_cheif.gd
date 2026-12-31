@@ -175,8 +175,6 @@ func check_for_return_home() -> void:
 	if global_position.distance_to(home_pos) < 150:
 		returning_home = true
 		print("going Home!!!")
-		queue_free()
-		Global.villagers_home += 1
 		
 func move_home() -> void:
 	# run to houses as night falls
@@ -189,6 +187,8 @@ func move_home() -> void:
 		velocity *= 0.0
 		$".".visible = false
 		$CollisionShape2D.disabled = true
+		Global.villagers_home += 1
+		queue_free()
 	else:
 		$".".visible = true
 		$CollisionShape2D.disabled = false
