@@ -9,6 +9,8 @@ var hurt_timer
 var just_hit
 var home_pos
 var target_pos
+var last_dir = 90
+var swap_amt = 0
 
 var health = 30
 
@@ -34,11 +36,33 @@ func move() -> void:
 			$CollisionShape2D.disabled = false
 			
 			shape_cast.target_position = (player_pos - global_position).normalized() * 100
+
 			if shape_cast.is_colliding() && !(shape_cast.get_collider(0).name == "CharacterBody2D"):
-				velocity = ((player_pos - global_position).normalized() * 180).rotated(deg_to_rad(90)) * 2
+				var normal = shape_cast.get_collision_normal(0)
+				var distance_pos_90 = player_pos.distance_to(global_position + normal.rotated(deg_to_rad(90))) * 10
+				var distance_neg_90 = player_pos.distance_to(global_position + normal.rotated(deg_to_rad(-90))) * 10
+				if distance_pos_90 < distance_neg_90 || swap_amt > 10000:
+					# turning pos 90 is closer
+					if last_dir == -90:
+						# if it just swapped
+						swap_amt = swap_amt * 2
+					velocity += normal.rotated(deg_to_rad(90)) * 180
+					last_dir = 90
+				else:
+					if last_dir == 90:
+						# if it just swapped
+						swap_amt = swap_amt * 2
+					velocity += normal.rotated(deg_to_rad(-90)) * 180
+					last_dir = -90
 			else:
 				velocity += (player_pos - global_position).normalized() * 180
 			velocity *= 0.4
+			
+			print("SWAP AMOUNT:", swap_amt)
+			if swap_amt > 1:
+				swap_amt /= 1.5
+			else:
+				swap_amt = 1
 
 		else:
 			# don't move

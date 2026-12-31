@@ -4,15 +4,26 @@
 [ext_resource type="Script" uid="uid://c682y4j0a1c1l" path="res://Scripts/village_cheif.gd" id="1_xngyo"]
 [ext_resource type="FontFile" uid="uid://bwqbexxgtj3sd" path="res://Assets/scratchy-scribbles.ttf" id="3_lyu6r"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lyu6r"]
+radius = 13.49
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gwyot"]
-radius = 25.0
-height = 114.0
+radius = 32.0
+height = 64.0
 
 [node name="VillageCheif" type="Node2D" unique_id=618261834]
-script = ExtResource("1_xngyo")
 
 [node name="Enemy1" type="CharacterBody2D" parent="." unique_id=261724664]
 position = Vector2(-3, -4)
+script = ExtResource("1_xngyo")
+
+[node name="HurtTimer" type="Timer" parent="Enemy1" unique_id=420279300]
+wait_time = 0.4
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="Enemy1" unique_id=2142102950]
+position = Vector2(3, -28)
+shape = SubResource("CircleShape2D_lyu6r")
+target_position = Vector2(0, 36)
 
 [node name="Sprite2D" type="Sprite2D" parent="Enemy1" unique_id=2007641002]
 position = Vector2(3, -51.5)
@@ -23,7 +34,7 @@ texture = ExtResource("1_uw7cq")
 position_smoothing_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy1" unique_id=648299594]
-position = Vector2(2, -51)
+position = Vector2(3, -28)
 shape = SubResource("CapsuleShape2D_gwyot")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Enemy1" unique_id=604353944]

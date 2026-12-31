@@ -17,5 +17,5 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if time_of_day == 180:
 		day_phase = 2
-	elif time_of_day > 90:
+	elif time_of_day > 20:
 		day_phase = 1
