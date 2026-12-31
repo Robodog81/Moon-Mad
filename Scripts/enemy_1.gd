@@ -73,8 +73,6 @@ func move() -> void:
 				velocity += (player_pos - global_position).normalized() * 180
 			velocity *= 0.4
 			
-			print("SWAP AMOUNT:", swap_amt)
-
 		else:
 			# don't move
 			velocity *= 0

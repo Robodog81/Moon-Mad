@@ -6,9 +6,13 @@ var player
 var player_pos
 var stunned = false
 var hurt_timer
+var swap_timer
+var dir_timer
 var just_hit
 var home_pos
 var target_pos
+var last_dir = 90
+var swap_amt = 0
 
 var health = 30
 var dialog_index = 0
@@ -17,10 +21,15 @@ var dialog = [
 	
 
 func _ready():
+	home_pos = global_position
 	hurt_timer = $HurtTimer
+	swap_timer = $SwapTimer
+	dir_timer = $DirOverride
 	player = get_tree().get_first_node_in_group("player")
+	target_pos = home_pos
 	
 func _physics_process(delta: float) -> void:
+	move()
 	if player:
 		# if the player is found
 		player_pos = player.global_position
@@ -58,12 +67,39 @@ func move() -> void:
 			$CollisionShape2D.disabled = false
 			
 			shape_cast.target_position = (player_pos - global_position).normalized() * 100
+
 			if shape_cast.is_colliding() && !(shape_cast.get_collider(0).name == "CharacterBody2D"):
-				velocity = ((player_pos - global_position).normalized() * 180).rotated(deg_to_rad(60)) * 2
+				var normal = shape_cast.get_collision_normal(0)
+				var distance_pos_90 = player_pos.distance_to(global_position + normal.rotated(deg_to_rad(90))) * 10
+				var distance_neg_90 = player_pos.distance_to(global_position + normal.rotated(deg_to_rad(-90))) * 10
+				if swap_amt > 4:
+					dir_timer.start()
+					
+				if distance_pos_90 < distance_neg_90 || dir_timer.time_left > 0.0:
+					# turning pos 90 is closer
+					if last_dir == -90:
+						# if it just swapped
+						swap_timer.start()
+						if swap_timer.time_left > 0.0:
+							# if time since last swap is small
+							swap_amt += 1
+							
+					velocity += normal.rotated(deg_to_rad(90)) * 180
+					last_dir = 90
+				else:
+					if last_dir == 90:
+						# if it just swapped
+						swap_timer.start()
+						if swap_timer.time_left > 0.0:
+							# if time since last swap is small
+							swap_amt += 1
+							
+					velocity += normal.rotated(deg_to_rad(-90)) * 180
+					last_dir = -90
 			else:
 				velocity += (player_pos - global_position).normalized() * 180
 			velocity *= 0.4
-
+			
 		else:
 			# don't move
 			velocity *= 0
@@ -81,20 +117,20 @@ func move() -> void:
 		else:
 			$".".visible = true
 			$CollisionShape2D.disabled = false
-	else:
-		# day phase 0
-		# normal wandering arund house entrance
-		if randf() < 0.01:
-			target_pos = home_pos + Vector2((randf() - 0.5) * 300, randf() * 150)
-		velocity += (target_pos - global_position).normalized() * 4
-		velocity *= 0.94
-		if global_position.distance_to(home_pos) < 3:
-			# disappear when at the door
-			$".".visible = false
-			$CollisionShape2D.disabled = true
-		else:
-			$".".visible = true
-			$CollisionShape2D.disabled = false
+	#else:
+	#	# day phase 0
+	#	# normal wandering arund house entrance
+	#	if randf() < 0.01:
+	#		target_pos = home_pos + Vector2((randf() - 0.5) * 300, randf() * 150)
+	#	velocity += (target_pos - global_position).normalized() * 4
+	#	velocity *= 0.94
+	#	if global_position.distance_to(home_pos) < 3:
+	#		# disappear when at the door
+	#		$".".visible = false
+	#		$CollisionShape2D.disabled = true
+	#	else:
+	#		$".".visible = true
+	#		$CollisionShape2D.disabled = false
 		
 	move_and_slide()
 	
