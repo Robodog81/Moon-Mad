@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://dqfv77i0ki16p" path="res://Scenes/ui.tscn" id="5_dh4fr"]
 [ext_resource type="PackedScene" uid="uid://r2eaybtfjwvc" path="res://Scenes/house.tscn" id="6_t5iom"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sp3jv"]
+size = Vector2(3966, 6609)
+
 [node name="Village1" type="Node2D" unique_id=515272526]
 y_sort_enabled = true
 script = ExtResource("1_26m6e")
@@ -72,5 +75,55 @@ position = Vector2(536, -1220)
 
 [node name="House11" parent="." unique_id=2004544732 instance=ExtResource("6_t5iom")]
 position = Vector2(-551, -1244)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=164864635]
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1482141037]
+offset_left = -8418.0
+offset_top = -8110.0
+offset_right = -2774.0
+offset_bottom = 6632.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="StaticBody2D" unique_id=1036809908]
+offset_left = 3078.0
+offset_top = -8412.0
+offset_right = 8722.0
+offset_bottom = 6330.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="StaticBody2D" unique_id=223139330]
+offset_left = -7537.0
+offset_top = -2857.0
+offset_right = -1893.0
+offset_bottom = 11885.0
+rotation = -1.5707964
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="StaticBody2D" unique_id=174906568]
+offset_left = -7589.0
+offset_top = 6205.0
+offset_right = -1945.0
+offset_bottom = 20947.0
+rotation = -1.5707964
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1813969201]
+position = Vector2(-4765, -1166)
+shape = SubResource("RectangleShape2D_sp3jv")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1266282052]
+position = Vector2(5044, -1252)
+shape = SubResource("RectangleShape2D_sp3jv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=303998040]
+position = Vector2(166, -4837)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_sp3jv")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=790985753]
+position = Vector2(123, 2532)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_sp3jv")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
