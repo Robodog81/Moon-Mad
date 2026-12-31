@@ -13,6 +13,7 @@ var home_pos
 var target_pos
 var last_dir = 90
 var swap_amt = 0
+var returning_home = false
 
 var health = 30
 
@@ -26,10 +27,15 @@ func _ready():
 	target_pos = home_pos
 
 func _physics_process(delta: float) -> void:
-	move()
+	if !returning_home:
+		move()
+	else:
+		move_home()
+		
 	hurt_and_damage()
 	if health < 11:
 		line_to_home()
+		check_for_return_home()
 
 func move() -> void:
 	if Global.day_phase == 2:
@@ -128,11 +134,37 @@ func hurt_and_damage() -> void:
 	if health <= 0:
 		# remove the enemy
 		queue_free()
-		print("Dead")
+		Global.enemies_dead += 1
+		print("Enemy ", Global.enemies_dead, " Dead")
+		
 
 func line_to_home() -> void:
 	$Line2D.set_point_position(0, $Line2D.to_local(global_position))
 	$Line2D.set_point_position(1, $Line2D.to_local(home_pos - Vector2(0, 55)))
+
+func check_for_return_home() -> void:
+	print("dist home", global_position.distance_to(home_pos))
+	if global_position.distance_to(home_pos) < 150:
+		returning_home = true
+		print("going Home!!!")
+		queue_free()
+		Global.villagers_home += 1
+		
+func move_home() -> void:
+	# run to houses as night falls
+	target_pos = home_pos
+	velocity += (target_pos - global_position).normalized() * 5
+	velocity *= 0.94
+		
+	if global_position.distance_to(home_pos) < 6:
+		# disappear when at the door and stop moving
+		velocity *= 0.0
+		$".".visible = false
+		$CollisionShape2D.disabled = true
+	else:
+		$".".visible = true
+		$CollisionShape2D.disabled = false
+	move_and_slide()
 
 func _on_hurt_timer_timeout() -> void:
 	stunned = false

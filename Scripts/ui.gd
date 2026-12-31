@@ -8,5 +8,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$CanvasLayer/BetterHealthWeel.rotation = ($CanvasLayer/BetterHealthWeel.rotation - deg_to_rad((50 - Global.player_health) * (180 / Global.player_max_health))) / 3
+	$CanvasLayer/BetterHealthWeel.rotation = ($CanvasLayer/BetterHealthWeel.rotation - deg_to_rad((Global.player_max_health - Global.player_health) * (360 / Global.player_max_health))) / 3
 	$CanvasLayer/CelestialBgCentred.rotation = deg_to_rad(Global.time_of_day) -deg_to_rad(156.0)

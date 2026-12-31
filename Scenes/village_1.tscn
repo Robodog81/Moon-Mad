@@ -31,7 +31,6 @@ y_sort_enabled = true
 [node name="Dialog" parent="CanvasLayer" unique_id=854685645 instance=ExtResource("5_26m6e")]
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=433312155]
-visible = false
 offset_left = -1067.0
 offset_top = -667.0
 offset_right = 2967.0
