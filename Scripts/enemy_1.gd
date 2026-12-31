@@ -6,6 +6,8 @@ var player
 var player_pos
 var stunned = false
 var hurt_timer
+var swap_timer
+var dir_timer
 var just_hit
 var home_pos
 var target_pos
@@ -18,6 +20,8 @@ func _ready():
 	# home pos is set to where the villager is spawned in
 	home_pos = global_position
 	hurt_timer = $HurtTimer
+	swap_timer = $SwapTimer
+	dir_timer = $DirOverride
 	player = get_tree().get_first_node_in_group("player")
 	target_pos = home_pos
 
@@ -41,17 +45,28 @@ func move() -> void:
 				var normal = shape_cast.get_collision_normal(0)
 				var distance_pos_90 = player_pos.distance_to(global_position + normal.rotated(deg_to_rad(90))) * 10
 				var distance_neg_90 = player_pos.distance_to(global_position + normal.rotated(deg_to_rad(-90))) * 10
-				if distance_pos_90 < distance_neg_90 || swap_amt > 10000:
+				if swap_amt > 4:
+					dir_timer.start()
+					
+				if distance_pos_90 < distance_neg_90 || dir_timer.time_left > 0.0:
 					# turning pos 90 is closer
 					if last_dir == -90:
 						# if it just swapped
-						swap_amt = swap_amt * 2
+						swap_timer.start()
+						if swap_timer.time_left > 0.0:
+							# if time since last swap is small
+							swap_amt += 1
+							
 					velocity += normal.rotated(deg_to_rad(90)) * 180
 					last_dir = 90
 				else:
 					if last_dir == 90:
 						# if it just swapped
-						swap_amt = swap_amt * 2
+						swap_timer.start()
+						if swap_timer.time_left > 0.0:
+							# if time since last swap is small
+							swap_amt += 1
+							
 					velocity += normal.rotated(deg_to_rad(-90)) * 180
 					last_dir = -90
 			else:
@@ -59,10 +74,6 @@ func move() -> void:
 			velocity *= 0.4
 			
 			print("SWAP AMOUNT:", swap_amt)
-			if swap_amt > 1:
-				swap_amt /= 1.5
-			else:
-				swap_amt = 1
 
 		else:
 			# don't move

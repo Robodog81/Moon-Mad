@@ -49,3 +49,7 @@ theme_override_font_sizes/normal_font_size = 35
 text = "
 E to talk"
 horizontal_alignment = 1
+
+[node name="SwapTimer" type="Timer" parent="Enemy1" unique_id=852112056]
+wait_time = 0.1
+one_shot = true
