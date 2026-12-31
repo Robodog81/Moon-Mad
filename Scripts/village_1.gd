@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 		$CanvasLayer/ColorRect/RichTextLabel.visible = true
 		var tween = get_tree().create_tween()
 		tween.tween_property($CanvasLayer/ColorRect, "modulate:a", 1, 2)
-
+	print(Global.player_health)
 	if Global.player_health <= 0:
 		# fail
 		$CanvasLayer/ColorRect/RichTextLabel.visible = true
@@ -34,6 +34,7 @@ func _process(delta: float) -> void:
 		
 	if Global.chief_dead:
 		# fail
+		$CanvasLayer/Gong.play()
 		$CanvasLayer/ColorRect/RichTextLabel.visible = true
 		$CanvasLayer/ColorRect/RichTextLabel.text = "The cheif is dead! \n \n The village has fallen \n \n You failed...\n(Catastrophic ending) "
 		var tween = get_tree().create_tween()

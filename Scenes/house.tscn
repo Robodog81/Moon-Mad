@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://r2eaybtfjwvc"]
 
 [ext_resource type="Script" uid="uid://bhv256h0jrh26" path="res://Scripts/house.gd" id="1_n87ef"]
-[ext_resource type="Texture2D" uid="uid://4vvg6fpahbpe" path="res://Assets/icon.svg" id="2_3jr7h"]
+[ext_resource type="Texture2D" uid="uid://cyekbuvtu5i3n" path="res://Assets/Houses/costume4 (2).svg" id="3_3jr7h"]
+[ext_resource type="Texture2D" uid="uid://7ogbbx7um8pe" path="res://Assets/Houses/costume5 (6).svg" id="3_iqtyj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtc6d"]
 size = Vector2(305.4826, 232)
@@ -13,9 +14,13 @@ size = Vector2(539.4826, 223.47324)
 script = ExtResource("1_n87ef")
 
 [node name="NormalHouse" type="Marker2D" parent="." unique_id=1474444463]
-visible = false
 position = Vector2(2.7587051, -78.2366)
 scale = Vector2(2.4296875, 1.1796875)
+
+[node name="Costume4(2)" type="Sprite2D" parent="NormalHouse" unique_id=141575173]
+position = Vector2(1.3340378, -30.315994)
+scale = Vector2(0.41157556, 0.8476821)
+texture = ExtResource("3_3jr7h")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="NormalHouse" unique_id=1029943782]
 position = Vector2(-0.20579088, -36.026505)
@@ -24,66 +29,14 @@ scale = Vector2(0.41157556, 0.8476821)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NormalHouse/StaticBody2D" unique_id=983110946]
 shape = SubResource("RectangleShape2D_jtc6d")
 
-[node name="Icon" type="Sprite2D" parent="NormalHouse" unique_id=1136980809]
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon7" type="Sprite2D" parent="NormalHouse" unique_id=2099960705]
-position = Vector2(-30.86817, -122.490074)
-scale = Vector2(0.52411574, 0.8476821)
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon8" type="Sprite2D" parent="NormalHouse" unique_id=1366231912]
-position = Vector2(30.662374, -119.09934)
-scale = Vector2(0.51446944, 0.8476821)
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon2" type="Sprite2D" parent="NormalHouse" unique_id=722882006]
-position = Vector2(-1.4405191, -178.4371)
-scale = Vector2(0.99678457, 0.17218544)
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon3" type="Sprite2D" parent="NormalHouse" unique_id=1084728134]
-position = Vector2(-31.450249, -95.92135)
-rotation = -0.87157184
-scale = Vector2(0.76780254, 0.15486498)
-skew = 0.5982653
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon4" type="Sprite2D" parent="NormalHouse" unique_id=797010357]
-position = Vector2(31.181246, -93.82928)
-rotation = -2.2700207
-scale = Vector2(0.7943161, 0.15486498)
-skew = -0.5982654
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon10" type="Sprite2D" parent="NormalHouse" unique_id=710469169]
-position = Vector2(1.0289328, -61.45694)
-rotation = 3.1415925
-scale = Vector2(0.96983624, 0.17218544)
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon5" type="Sprite2D" parent="NormalHouse" unique_id=72019393]
-position = Vector2(27.781347, -155.54965)
-rotation = 2.4518785
-scale = Vector2(0.6484485, 0.16283688)
-skew = 0.49765933
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon6" type="Sprite2D" parent="NormalHouse" unique_id=1945220453]
-position = Vector2(-31.073957, -159.78812)
-rotation = -2.4316914
-scale = Vector2(0.6557059, 0.16213584)
-skew = -0.51002157
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon9" type="Sprite2D" parent="NormalHouse" unique_id=422952678]
-position = Vector2(-0.20579225, 28.397354)
-scale = Vector2(0.12540193, 0.5231788)
-texture = ExtResource("2_3jr7h")
-
 [node name="ChiefHouse" type="Marker2D" parent="." unique_id=109186729]
 position = Vector2(2.7587051, -78.2366)
 scale = Vector2(2.4296875, 1.1796875)
+
+[node name="Costume5(6)" type="Sprite2D" parent="ChiefHouse" unique_id=126996162]
+position = Vector2(-1.5469911, -7.4285736)
+scale = Vector2(0.3139967, 0.64670855)
+texture = ExtResource("3_iqtyj")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="ChiefHouse" unique_id=1132743813]
 position = Vector2(-0.20579088, -36.026505)
@@ -91,61 +44,3 @@ scale = Vector2(0.41157556, 0.8476821)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChiefHouse/StaticBody2D" unique_id=536111469]
 shape = SubResource("RectangleShape2D_sp3jv")
-
-[node name="Icon" type="Sprite2D" parent="ChiefHouse" unique_id=1918931719]
-scale = Vector2(1.7737622, 1)
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon7" type="Sprite2D" parent="ChiefHouse" unique_id=2142614306]
-position = Vector2(-53.40551, -124.4087)
-scale = Vector2(0.9296566, 0.8476821)
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon8" type="Sprite2D" parent="ChiefHouse" unique_id=358406865]
-position = Vector2(52.369408, -118.47494)
-scale = Vector2(0.91254646, 0.8476821)
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon2" type="Sprite2D" parent="ChiefHouse" unique_id=66698400]
-position = Vector2(-1.4405191, -178.4371)
-scale = Vector2(1.7680588, 0.17218544)
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon3" type="Sprite2D" parent="ChiefHouse" unique_id=1667475638]
-position = Vector2(-52.58235, -93.89215)
-rotation = -0.87157184
-scale = Vector2(1.3618991, 0.15486498)
-skew = 0.5982653
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon4" type="Sprite2D" parent="ChiefHouse" unique_id=24772367]
-position = Vector2(53.19256, -95.5875)
-rotation = -2.2700207
-scale = Vector2(1.4089279, 0.15486498)
-skew = -0.5982654
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon10" type="Sprite2D" parent="ChiefHouse" unique_id=1436771921]
-position = Vector2(1.0289328, -61.45694)
-rotation = 3.1415925
-scale = Vector2(1.720259, 0.17218544)
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon5" type="Sprite2D" parent="ChiefHouse" unique_id=2136365044]
-position = Vector2(51.957832, -152.38223)
-rotation = 2.4518785
-scale = Vector2(1.1501935, 0.16283688)
-skew = 0.49765933
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon6" type="Sprite2D" parent="ChiefHouse" unique_id=100450988]
-position = Vector2(-49.701332, -155.77295)
-rotation = -2.4316914
-scale = Vector2(1.1630664, 0.16213584)
-skew = -0.51002157
-texture = ExtResource("2_3jr7h")
-
-[node name="Icon9" type="Sprite2D" parent="ChiefHouse" unique_id=1774892474]
-position = Vector2(-0.20579225, 28.397354)
-scale = Vector2(0.22243321, 0.5231788)
-texture = ExtResource("2_3jr7h")

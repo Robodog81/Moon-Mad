@@ -10,13 +10,15 @@ func _physics_process(delta: float) -> void:
 	# main loop 
 	move_and_animate()
 	attacks()
-	check_for_damage()
+	if Global.day_phase == 2:
+		check_for_damage()
 	
 func attacks() -> void:
-	if Input.is_action_just_pressed("Attack") && attack_cooldown.time_left == 0.0:
-		$Attack.look_at(get_global_mouse_position())
-		attack_timer.start()
-		attack_cooldown.start()
+	if Global.day_phase == 2:
+		if Input.is_action_just_pressed("Attack") && attack_cooldown.time_left == 0.0:
+			$Attack.look_at(get_global_mouse_position())
+			attack_timer.start()
+			attack_cooldown.start()
 	
 	if attack_timer.time_left > 0 :
 		attack_sprite.visible = true
